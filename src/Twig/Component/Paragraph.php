@@ -36,7 +36,7 @@ class Paragraph
         $classes[] = $colors["stage"] ? "stage-" . $colors["stage"] : "";
         $classes[] = $colors["voice"] ? "stage-voice-" . $colors["voice"] : "";
         $classes[] = $colors["highlight"] ? "stage-highlight-" . $colors["highlight"] : "";
-        $classes[] = $colors["player"] ? "stage-player-voice-" . $colors["player"] : "";
+        $classes[] = $colors["player"] ? "stage-playerVoice-" . $colors["player"] : "";
 
         return implode(" ", $classes);
     }
