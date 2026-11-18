@@ -15,8 +15,8 @@
         "ext-simplexml": "*",
         "ext-pdo": "*",
         "ext-pdo_mysql": "*",
-        "doctrine/doctrine-bundle": "^2.10",
-        "doctrine/doctrine-migrations-bundle": "^3.2",
+        "doctrine/doctrine-bundle": "^3",
+        "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3.2",
         "dunglas/doctrine-json-odm": "^1.4",
         "gglnx/twig-try-catch": "^1.0",
@@ -55,7 +55,8 @@
         "symfony/webpack-encore-bundle": "^2.0",
         "symfony/yaml": "^7.0",
         "twig/extra-bundle": "^2.12|^3.0",
-        "twig/twig": "^2.12|^3.0"
+        "twig/twig": "^2.12|^3.0",
+      "ext-libxml": "*"
     },
     "config": {
         "allow-plugins": {
@@ -108,7 +109,7 @@
         }
     },
     "require-dev": {
-        "doctrine/doctrine-fixtures-bundle": "^3.4",
+        "doctrine/doctrine-fixtures-bundle": "^4.0",
         "jetbrains/phpstorm-attributes": "^1.3",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan": "^2.1",
