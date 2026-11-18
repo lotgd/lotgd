@@ -116,7 +116,13 @@ class ParseRuntime implements RuntimeExtensionInterface
         foreach ($document->querySelectorAll("*") as $element) {
             // Remove attributes from paragraph
             foreach ($element->getAttributeNames() as $attributeName) {
-                $element->removeAttribute($attributeName);
+                if ($element->tagName === "L:VOICE") {
+                    if (!in_array($attributeName, ["player"])) {
+                        $element->removeAttribute($attributeName);
+                    }
+                } else {
+                    $element->removeAttribute($attributeName);
+                }
             }
         }
 
