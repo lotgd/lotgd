@@ -1,0 +1,45 @@
+@layer components {
+    .lotgd-stage-paragraph p {
+        color: var(--stage-color);
+
+        l\:highlight {
+            color: var(--stage-highlight-color);
+        }
+
+        l\:voice {
+            color: var(--stage-voice-color);
+
+            &:has([player]) {
+                color: var(--stage-player-voice-color);
+            }
+        }
+    }
+}
+
+@utility stage-* {
+    --stage-color: --value(--color-*);
+}
+
+@utility stage-voice-* {
+    --stage-voice-color: --value(--color-*);
+}
+
+@utility stage-highlight-* {
+    --stage-highlight-color: --value(--color-*);
+}
+
+@utility stage-player-voice-* {
+    --stage-player-voice-color: --value(--color-light-*);
+}
+
+@theme {
+    --stage-color: var(--color-light-white);
+    --stage-highlight-color: var(--color-light-yellow);
+    --stage-voice-color: var(--color-dark-green);
+    --stage-player-voice-color: var(--color-dark-cyan);
+}
+
+@source inline("stage-{light,dark}-{red,orange,yellow,lime,green,cyan,bluecyan,blue,purple,magenta,black,white,grey}");
+@source inline("stage-voice-{light,dark}-{red,orange,yellow,lime,green,cyan,bluecyan,blue,purple,magenta,black,white,grey}");
+@source inline("stage-highlight-{light,dark}-{red,orange,yellow,lime,green,cyan,bluecyan,blue,purple,magenta,black,white,grey}");
+@source inline("stage-player-voice-{light,dark}-{red,orange,yellow,lime,green,cyan,bluecyan,blue,purple,magenta,black,white,grey}");

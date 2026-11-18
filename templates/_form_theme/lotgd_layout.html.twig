@@ -159,3 +159,95 @@
         </div>
     </div>
 {%- endblock checkbox_row -%}
+
+{%- block fancy_select_widget -%}
+    {% set selectedChoice = null %}
+    {% for choice in form.vars.choices %}
+        {% if form.vars.value is defined and form.vars.value is same as(choice.value) %}
+            {% set selectedChoice = choice %}
+        {% endif %}
+    {% endfor %}
+    <div class="fancy-select" {{ stimulus_controller('form/FancySelect') }}>
+        <div class="hidden">
+            {{ form_widget(form, {attr: {
+                'data-form--fancy-select-target': 'select'
+            }}) }}
+        </div>
+        <button
+            type="button"
+            class="fancy-select-toggle"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            {{ stimulus_target('form/FancySelect', 'trigger') }}
+            {{ stimulus_action('form/FancySelect', 'toggle', 'click') }}
+        >
+            <span class="fancy-select-label {{ selectedChoice ? selectedChoice.attr.class|default('') : '' }}" {{ stimulus_target('form/FancySelect', 'label') }}>
+                {{ selectedChoice ? selectedChoice.label : 'Select a color...' }}
+            </span>
+            <span class="fancy-select-arrow" aria-hidden="true">▼</span>
+        </button>
+        <ul class="fancy-select-menu hidden" role="listbox" tabindex="-1" {{ stimulus_target('form/FancySelect', 'menu') }}>
+            {% for choice in form.vars.choices %}
+                <li
+                    role="option"
+                    data-select-value="{{ choice.value }}"
+                    class="fancy-select-option {{ choice.attr.class|default('') }}"
+                    {{ stimulus_target('form/FancySelect', 'option') }}
+                    {{ stimulus_action('form/FancySelect', 'select', 'click') }}
+                >{{ choice.label }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{%- endblock -%}
+
+{%- block named_color_widget -%}
+    {% set selectedChoice = null %}
+    {% for choice in form.vars.choices %}
+        {% if form.vars.value is defined and form.vars.value is same as(choice.value) %}
+            {% set selectedChoice = choice %}
+        {% endif %}
+    {% endfor %}
+    <div class="named-color-picker" {{ stimulus_controller('form/FancySelect') }}>
+        <div class="hidden">
+            {{ form_widget(form, {attr: {
+                'data-form--fancy-select-target': 'select'
+            }}) }}
+        </div>
+        <button
+                type="button"
+                class="btn btn-primary named-color-picker-button"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                {{ stimulus_target('form/FancySelect', 'trigger') }}
+                {{ stimulus_action('form/FancySelect', 'toggle', 'click') }}
+        >
+            <span class="named-color-picker-preview {{ selectedChoice ? selectedChoice.attr.class|default('') : '' }}" {{ stimulus_target('form/FancySelect', 'label') }}>
+                {{ selectedChoice ? selectedChoice.label : 'Select a color...' }}
+            </span>
+        </button>
+
+        <div class="named-color-picker-menu hidden" role="listbox" tabindex="-1" {{ stimulus_target('form/FancySelect', 'menu') }}>
+            <ul>
+                {% for choice in form.vars.choices %}
+                    <li
+                            role="option"
+                            data-select-value="{{ choice.value }}"
+                            class="{{ choice.attr.class|default('') }}"
+                            {{ stimulus_target('form/FancySelect', 'option') }}
+                            {{ stimulus_action('form/FancySelect', 'select', 'click') }}
+                    ><span>{{ choice.label }}</span></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+{%- endblock -%}
+
+{%- block stage_color_set_widget -%}
+    <div class="flex flex-wrap gap-2 justify-between">
+        {% for child in form.children %}
+            <div class="w-[5lvw]">
+                {{ form_row(child) }}
+            </div>
+        {% endfor %}
+    </div>
+{%- endblock -%}

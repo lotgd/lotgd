@@ -5,6 +5,9 @@ namespace LotGD2\Form\Scene;
 
 use LotGD2\Attribute\TemplateType;
 use LotGD2\Entity\Mapped\Scene;
+use LotGD2\Form\GroupedFormType;
+use LotGD2\Form\NamedColorType;
+use LotGD2\Form\StageColorSetType;
 use LotGD2\Form\TabbedType;
 use LotGD2\Form\TypeProvidesDefaultDataInterface;
 use LotGD2\Game\Scene\SceneTemplate\BankTemplate;
@@ -68,6 +71,14 @@ class SceneType extends AbstractType
                 },
                 "required" => false,
             ])
+            ->add($builder
+                ->create("colors", StageColorSetType::class, [
+                    "property_path" => "properties[colors]",
+                    "inherit_data" => false,
+                    "empty_data" => [],
+                    "allow_extra_fields" => true,
+                ])
+            )
         ;
 
         $builder->addEventListener(FormEvents::PRE_SET_DATA, [$this, 'onPreSetData']);

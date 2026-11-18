@@ -33,4 +33,34 @@
 
     --text-base: 1em;
     --text-base--line-height: 1.5;
+
+    --color-dark-red: hsl(0, 100%, 35%);
+    --color-dark-orange: hsl(30, 100%, 35%);
+    --color-dark-yellow: hsl(60, 100%, 35%);
+    --color-dark-lime: hsl(90, 100%, 35%);
+    --color-dark-green: hsl(140, 100%, 35%);
+    --color-dark-cyan: hsl(180, 100%, 35%);
+    --color-dark-bluecyan: hsl(210, 100%, 35%);
+    --color-dark-blue: hsl(240, 100%, 35%);
+    --color-dark-purple: hsl(270, 100%, 35%);
+    --color-dark-magenta: hsl(310, 100%, 35%);
+
+
+    --color-light-red: hsl(0, 100%, 50%);
+    --color-light-orange: hsl(30, 100%, 50%);
+    --color-light-yellow: hsl(60, 100%, 50%);
+    --color-light-lime: hsl(90, 100%, 50%);
+    --color-light-green: hsl(140, 100%, 50%);
+    --color-light-cyan: hsl(180, 100%, 50%);
+    --color-light-bluecyan: hsl(210, 100%, 50%);
+    --color-light-blue: hsl(240, 100%, 50%);
+    --color-light-purple: hsl(280, 100%, 50%);
+    --color-light-magenta: hsl(310, 100%, 50%);
+
+    --color-light-white: #FFFFFF;
+    --color-dark-white: #B0B0B0;
+    --color-light-grey: #777777;
+    --color-dark-grey: #444444;
+    --color-light-black: #222222;
+    --color-dark-black: #000000;
 }

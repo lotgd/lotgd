@@ -10,6 +10,7 @@ use Dunglas\DoctrineJsonOdm\Type\JsonDocumentType;
 use LotGD2\Entity\Action;
 use LotGD2\Entity\ActionGroup;
 use LotGD2\Entity\Common\PropertyTrait;
+use LotGD2\Entity\Contract\PropertyInterface;
 use LotGD2\Entity\Paragraph;
 use LotGD2\Repository\StageRepository;
 use TypeError;
@@ -23,7 +24,7 @@ use TypeError;
  */
 #[ORM\Entity(repositoryClass: StageRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-class Stage
+class Stage implements PropertyInterface
 {
     use PropertyTrait;
 

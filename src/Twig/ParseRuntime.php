@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace LotGD2\Twig;
 
+use Dom\HTMLDocument;
+use ErrorException;
 use Exception;
 use LotGD2\Game\Stage\ContextManager;
 use Psr\Log\LoggerInterface;
@@ -40,6 +42,7 @@ class ParseRuntime implements RuntimeExtensionInterface
     /**
      * @param string $text
      * @param array<string, mixed> $context
+     * @param bool $useParagraphs
      * @return string
      */
     public function parse(
@@ -67,11 +70,11 @@ class ParseRuntime implements RuntimeExtensionInterface
             $part = $part . " ";
 
             if ($emptyParagraph) {
-                $parsedText .= $useParagraphs ? "</p>\n<p>" : "";
+                $parsedText .= $useParagraphs ? "</p><p>" : "";
                 $emptyParagraph = false;
             }
 
-            $parsedText .= $this->parsePart($part, $context);
+            $parsedText .= $part;
         }
 
         if ($useParagraphs) {
@@ -81,6 +84,7 @@ class ParseRuntime implements RuntimeExtensionInterface
         try {
             $parsedText = $this->twig->createTemplate($parsedText)->render($context);
             $parsedText = $this->twig->createTemplate($parsedText)->render($context);
+            $parsedText = $this->parsePart($parsedText, $context);
         } catch (LoaderError|SyntaxError|RuntimeError $e) {
             $this->logger->warning("Issues parsing scene: {$e->getMessage()}");
         }
@@ -97,16 +101,33 @@ class ParseRuntime implements RuntimeExtensionInterface
         string $text,
         array $context,
     ): string {
-        $replacements = [
-            "<<" => "«",
-            ">>" => "»",
-            "<." => "‹",
-            ".>" => "›",
-        ];
+        // Remove any html tags
+        $text = strip_tags($text, allowed_tags: ["p", "l:voice", "l:highlight", "l:act"]);
 
-        $text = str_replace(array_keys($replacements), array_values($replacements), $text);
+        try {
+            $document = HTMLDocument::createFromString("<l:root>" . $text . "</l:root>", options: LIBXML_HTML_NOIMPLIED);
+        } catch (ErrorException $e) {
+            $this->logger->error("Issues parsing scene: {$e->getMessage()}", context: [
+                'text' => $text,
+            ]);
+            return $text;
+        }
 
-        return $text;
+        foreach ($document->querySelectorAll("*") as $element) {
+            // Remove attributes from paragraph
+            foreach ($element->getAttributeNames() as $attributeName) {
+                $element->removeAttribute($attributeName);
+            }
+        }
+
+        foreach ($document->querySelectorAll("l\:voice") as $voiceElement) {
+            $voiceElement->outerHTML = '“'. $voiceElement->outerHTML. '”';
+        }
+
+        /*foreach ($document->querySelectorAll('l\:highlight') as $highlightElement) {
+        }*/
+
+        return $document->firstChild->innerHTML;
     }
 
     public function normalizeLineBreaks(string $text): string

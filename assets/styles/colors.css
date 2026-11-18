@@ -1,0 +1,16 @@
+
+@utility color-* {
+    color: --value(--color-*);
+}
+
+@utility colored-* {
+    color: --value(--color-dark-*);
+
+    .highlight {
+        color: --value(--color-light-*);
+    }
+}
+
+@source inline("color-{dark,light}-{red,orange,yellow,lime,green,cyan,bluecyan,blue,purple,magenta,black,white,grey}");
+@source inline("colored-{red,orange,yellow,lime,green,cyan,bluecyan,blue,purple,magenta,black,white,grey}");
+@source inline("bg-{dark,light}-{red,orange,yellow,lime,green,cyan,bluecyan,blue,purple,magenta,black,white,grey}");

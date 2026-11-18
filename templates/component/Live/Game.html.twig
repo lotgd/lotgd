@@ -34,7 +34,7 @@
                 <h2>{{ this.stage.title }}</h2>
 
                 {% for paragraph in this.stage.paragraphs %}
-                    <twig:Paragraph :paragraph="paragraph" />
+                    <twig:Paragraph :paragraph="paragraph" :scene="this.stage.scene" />
                 {% endfor %}
 
                 {# Attachments #}

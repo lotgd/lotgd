@@ -162,6 +162,67 @@
         }
     }
 
+    .fancy-select {
+        @apply relative w-full;
+
+        .fancy-select-toggle {
+            @apply w-full flex items-center justify-between cursor-pointer;
+            @apply border-1
+                border-b-form-lightborder
+                border-e-form-lightborder
+                border-t-form-darkborder
+                border-s-form-darkborder
+            ;
+            @apply px-[0.75em] py-[0.5em];
+            @apply bg-form-bg text-form-text;
+            @apply text-start;
+
+            &:focus, &:focus-visible {
+                @apply outline-1 outline-primary;
+            }
+
+            .fancy-select-arrow {
+                @apply ms-2 text-xs opacity-75 inline-block;
+                transition: transform 0.2s ease;
+            }
+
+            &[aria-expanded="true"] .fancy-select-arrow {
+                transform: rotate(180deg);
+            }
+        }
+
+        .fancy-select-menu, .form-select {
+            @apply absolute left-0 right-0 z-50 mt-1 max-h-60 overflow-y-auto;
+            @apply bg-form-bg text-form-text;
+            @apply border-1
+                border-t-form-lightborder
+                border-s-form-lightborder
+                border-b-form-darkborder
+                border-e-form-darkborder
+            ;
+            @apply shadow-lg p-0 m-0 list-none;
+
+            &.hidden, &[hidden] {
+                display: none;
+            }
+
+            li, .fancy-select-option {
+                @apply px-[0.75em] py-[0.5em] cursor-pointer;
+                @apply transition-colors duration-100;
+
+                &:hover {
+                    @apply outline-1 outline-primary;
+                    filter: brightness(1.2);
+                }
+
+                &.active, &[aria-selected="true"] {
+                    @apply font-bold;
+                    @apply ring-1 ring-inset ring-primary-light;
+                }
+            }
+        }
+    }
+
     .form-collection {
         @apply my-2;
         @apply border-1
@@ -194,6 +255,43 @@
 
                     .col-input {
                         @apply col-span-2;
+                    }
+                }
+            }
+        }
+    }
+
+    .named-color-picker {
+        .named-color-picker-button {
+            .named-color-picker-preview {
+                @apply w-10 h-10;
+                @apply rounded-md;
+            }
+        }
+
+        .named-color-picker-menu {
+            @apply relative right-0;
+
+            ul {
+                @apply absolute top-0 left-12;
+                @apply w-sm;
+                @apply shadow-lg;
+                @apply border-1
+                border-t-form-lightborder
+                border-s-form-lightborder
+                border-b-form-darkborder
+                border-e-form-darkborder
+                ;
+                @apply bg-secondary-light;
+                @apply p-1;
+
+                @apply flex flex-wrap gap-1 justify-between;
+
+                li {
+                    @apply block w-10 h-5 rounded-md;
+
+                    span {
+                        @apply invisible;
                     }
                 }
             }

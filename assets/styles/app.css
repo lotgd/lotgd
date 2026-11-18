@@ -1,10 +1,12 @@
 @import "tailwindcss";
-@import "./theme.css" layer(theme);
-@import "./form.css" layer(components);
-@import "./alert.css" layer(components);
-@import "./tabs.css" layer(components);
-@import "./progressbar.css" layer(components);
-@import "./table.css" layer(components);
+@import "./theme.css";
+@import "./form.css";
+@import "./alert.css";
+@import "./tabs.css";
+@import "./progressbar.css";
+@import "./table.css";
+@import "./colors.css";
+@import "./scene.css";
 
 @source not "../../public";
 @plugin "@tailwindcss/forms";

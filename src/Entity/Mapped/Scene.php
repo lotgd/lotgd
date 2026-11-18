@@ -10,6 +10,8 @@ use Doctrine\ORM\Mapping as ORM;
 use Dunglas\DoctrineJsonOdm\Type\JsonDocumentType;
 use LotGD2\Doctrine\ClassNameType;
 use LotGD2\Entity\ActionGroup;
+use LotGD2\Entity\Common\PropertyTrait;
+use LotGD2\Entity\Contract\PropertyInterface;
 use LotGD2\Game\Enum\SceneConnectionType;
 use LotGD2\Game\Scene\SceneTemplate\SceneTemplateInterface;
 use LotGD2\Repository\SceneRepository;
@@ -19,10 +21,15 @@ use ValueError;
 
 /**
  * @template TConfig of array<string, mixed> = array<string, mixed>
+ * @phpstan-type SceneConfig array{color?: string, icon?: string, ...<string, mixed>}
+ * @implements PropertyInterface<SceneConfig>
+ * @use PropertyTrait<SceneConfig>
  */
 #[ORM\Entity(repositoryClass: SceneRepository::class)]
-class Scene
+class Scene implements PropertyInterface
 {
+    use PropertyTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -129,7 +136,11 @@ class Scene
         public ?array $tags = [] {
             get => $this->tags;
             set => $value;
-        }
+        },
+
+        /** @var null|SceneConfig  */
+        #[ORM\Column(type: JsonDocumentType::NAME, nullable: true)]
+        public ?array $properties = [],
     ) {
         $this->actionGroups = new ArrayCollection(iterator_to_array($actionGroups));
         $this->sourcedConnections = new ArrayCollection(iterator_to_array($sourcedConnections));
