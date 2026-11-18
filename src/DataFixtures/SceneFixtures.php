@@ -52,6 +52,15 @@ class SceneFixtures extends Fixture
                         ),
                     ],
                     defaultScene: true,
+                    properties: [
+                        "colors" => [
+                            "title" => "light-green",
+                            "stage" => "light-white",
+                            "highlight" => "light-yellow",
+                            "voice" => "dark-white",
+                            "player" => "dark-magenta",
+                        ],
+                    ],
                 ),
             "forest" => new Scene(
                 title: "The forest",
@@ -74,6 +83,15 @@ class SceneFixtures extends Fixture
                         sorting: 10,
                     ),
                 ],
+                properties: [
+                    "colors" => [
+                        "title" => "light-white",
+                        "stage" => "dark-white",
+                        "highlight" => "light-yellow",
+                        "voice" => "dark-green",
+                        "player" => "dark-magenta",
+                    ],
+                ],
             ),
             "healer" => new Scene(
                 title: "Healer's Hut",
@@ -84,11 +102,20 @@ class SceneFixtures extends Fixture
                 TXT,
                 templateClass: HealerTemplate::class,
                 templateConfig: new HealerTemplateType()->getDefaultData(),
+                properties: [
+                    "colors" => [
+                        "title" => "light-cyan",
+                        "stage" => "dark-cyan",
+                        "highlight" => "light-cyan",
+                        "voice" => "dark-yellow",
+                        "player" => "dark-magenta",
+                    ],
+                ],
             ),
             "weapons" => new Scene(
                 title: "MightyE's weapon shop",
-                description: <<<TXT
-                    MightyE stands behind a table and doesn't seemingly care when you enter the shop. 
+                description: <<<HTML
+                    <l:highlight>MightyE</l:highlight> stands behind a table and doesn't seemingly care when you enter the shop. 
                     From experience, you know that he is aware of every single one of your movements. He might be a humble
                     merchant, but one who still has the aura of a man who used his wares to kill opponents way stronger than
                     yourself.
@@ -97,8 +124,8 @@ class SceneFixtures extends Fixture
                     brighter than his bald head he keeps shaving for strategic advantages, in addition to nature insisting
                     on a certain level of baldness.
                     
-                    Finally, MightyE nods at you, stroking his goatee and wishing for an excuse to use one of his weapons.
-                    TXT,
+                    Finally, <l:highlight>MightyE</l:highlight> nods at you, stroking his goatee and wishing for an excuse to use one of his weapons.
+                    HTML,
                 templateClass: SimpleShopTemplate::class,
                 templateConfig: [
                     "type" => "weapon",
@@ -120,41 +147,52 @@ class SceneFixtures extends Fixture
                         ["name" => "Large woodcutter axe", "strength" => 15, "price" => 10350],
                     ],
                     "text" => [
-                        "peruse" => <<<TXT
+                        "peruse" => <<<HTML
                             You stroll up to the counter and try your best to look like you know what most 
-                            of these contraptions do. MightyE looks at you and says, <<I'll give you {{ amount }} trade-in 
-                            value for your {{ item }}. Just click on the weapon you wish to buy, what ever <.click.> 
-                            means>>, and looks utterly confused. He stands there for a few seconds, snapping his 
-                            fingers and wondering if that is what is meant by <.click.>, before returning to his 
-                            work: stand there and looking good.
-                            TXT,
+                            of these contraptions do. MightyE looks at you and says, <l:voice>I'll give you 
+                            <l:highlight>{{ amount }}</l:highlight> trade-in value for your 
+                            <l:highlight>{{ item }}</l:highlight>. Just click on the weapon you wish to buy, what ever 
+                            <l:highlight>click</l:highlight> means</l:voice>, and looks utterly confused. He stands 
+                            there for a few seconds, snapping his fingers and wondering if that is what is meant by 
+                            <l:highlight>click</l:highlight>>, before returning to his work: stand there and looking good.
+                            HTML,
                         "itemNotFound" => <<<TXT
                             MightyE looks at you, confused for a second, then realizes that 
                             you've apparently taken one too many bonks on the head, and nods and smiles.
                             TXT,
-                        "buy" => <<<TXT
-                            MightyE takes your {{ item }} and promptly puts a price on it, setting it out for 
-                            display with the rest of his weapons.
+                        "buy" => <<<HTML
+                            MightyE takes your <l:highlight>{{ item }}</l:highlight> and promptly puts a price on it, 
+                            setting it out for display with the rest of his weapons.
                             
-                            In return, he hands you a shiny new {{ newitem }} which you swoosh around the room, nearly 
-                            taking off MightyE's head, which he deftly ducks; you're not the first person to exuberantly 
-                            try out a new weapon.
-                            TXT,
+                            In return, he hands you a shiny new <l:highlight>{{ newitem }}</l:highlight> which you swoosh 
+                            around the room, nearly taking off MightyE's head, which he deftly ducks; you're not the first 
+                            person to exuberantly try out a new weapon.
+                            HTML,
                         "notEnoughGold" => <<<TXT
-                            Waiting until MightyE looks away, you reach carefully for the {{ newitem }}, which you silently 
-                            remove from the rack upon which it sits. Secure in your theft, you turn around and head for the 
-                            door, swiftly, quietly, like a ninja, only to discover that upon reaching the door, the ominous 
-                            MightyE stands, blocking your exit. You execute a flying kick. Mid-flight, you hear the <<SHING>> 
+                            Waiting until MightyE looks away, you reach carefully for the 
+                            <l:highlight>{{ newitem }}</l:highlight>, which you silently remove from the rack upon which 
+                            it sits. Secure in your theft, you turn around and head for the door, swiftly, quietly, like 
+                            a ninja, only to discover that upon reaching the door, the ominous MightyE stands, blocking 
+                            your exit. You execute a flying kick. Mid-flight, you hear the <l:voice>SHING</l:voice> 
                             of a sword leaving its sheath… your foot is gone. You land on your stump, and MightyE stands 
                             in the doorway, claymore once again in its back holster, with no sign that it had been used, 
-                            his arms folded menacingly across his burly chest. <<Perhaps you'd like to pay for that?>> 
-                            is all he has to say as you collapse at his feet, lifeblood staining the planks under your 
-                            remaining foot.
+                            his arms folded menacingly across his burly chest. <l:voice>Perhaps you'd like to pay for that?
+                            </l:voice> is all he has to say as you collapse at his feet, lifeblood staining the planks 
+                            under your remaining foot.
                             
                             You wake up some time later, having been tossed unconscious into the street.
                             TXT,
                     ],
-                ]
+                ],
+                properties: [
+                    "colors" => [
+                        "title" => "light-white",
+                        "stage" => "dark-white",
+                        "highlight" => "dark-magenta",
+                        "voice" => "light-cyan",
+                        "player" => "dark-magenta",
+                    ],
+                ],
             ),
             "armors" => new Scene(
                 title: "Pegasus armor",
@@ -188,46 +226,59 @@ class SceneFixtures extends Fixture
                         ["name" => "Old Leather Tunic", "strength" => 15, "price" => 10350],
                     ],
                     "text" => [
-                        "peruse" => <<<TXT
+                        "peruse" => <<<HTML
                             You look over the various pieces of apparel, and wonder if Pegasus would be so 
                             good as to try some of them on for you, when you realize that she is busy staring dreamily 
                             at MightyE through the window of his shop as he, bare-chested, demonstrates the use of one 
                             of his fine wares to a customer.
                             
-                            Noticing for a moment that you are browsing her wares, she glances at your {{ item }} and says 
-                            that she'll give you {{ amount }} for them.
-                            TXT,
-                        "itemNotFound" => <<<TXT
+                            Noticing for a moment that you are browsing her wares, she glances at your 
+                            <l:highlight>{{ item }}</l:highlight> and says that she'll give you 
+                            <l:highlight>{{ amount }}</l:highlight> for them.
+                            HTML,
+                        "itemNotFound" => <<<HTML
                             Pegasus looks at you, confused for a second, then realizes that 
                             you've apparently taken one too many bonks on the head, and nods and smiles.
-                            TXT,
-                        "buy" => <<<TXT
+                            HTML,
+                        "buy" => <<<HTML
                             Pegasus takes your gold, and much to your surprise she also takes your {item} and 
                             promptly puts a price on it, setting it neatly on another stack of clothes.
                             
-                            In return, she hands you a beautiful new {{ newitem }}.
+                            In return, she hands you a beautiful new <l:highlight>{{ newitem }}</l:highlight>.
                             
-                            You begin to protest, <<Won't I look silly wearing nothing but my {{ newitem }}>> you ask. You 
-                            ponder it a moment, and then realize that everyone else in the town is doing the same thing. 
-                            <<Oh well, when in Rome...>>
-                            TXT,
-                        "notEnoughGold" => <<<TXT
-                            Waiting until Pegasus looks away, you reach carefully for the {{ newitem }}, which you 
+                            You begin to protest, <l:voice player>Won't I look silly wearing nothing but my 
+                            <l:highlight>{{ newitem }}</l:highlight></l:voice> you ask. You ponder it a moment, and then 
+                            realize that everyone else in the town is doing the same thing. 
+                            <l:voice player>Oh well, when in Rome...</l:voice>
+                            HTML,
+                        "notEnoughGold" => <<<HTML
+                            Waiting until Pegasus looks away, you reach carefully for the 
+                            <l:highlight>{{ newitem }}</l:highlight>, which you 
                             silently remove from the stack of clothes on which it sits. Secure in your theft, you 
                             begin to turn around only to realize that your turning action is hindered by a fist 
                             closed tightly around your throat. Glancing down, you trace the fist to the arm on 
-                            which it is attached, which in turn is attached to a very muscular MightyE. You try to 
+                            which it is attached, which in turn is attached to a very muscular 
+                            <l:highlight>MightyE</l:highlight>. You try to 
                             explain what happened here, but your throat doesn't seem to be able to open up to let 
                             your voice through, let alone essential oxygen.
                             
                             As darkness creeps in on the edge of your vision, you glance pleadingly, but futilely at 
-                            Pegasus`5 who is staring dreamily at MightyE, her hands clutched next to her face, which 
+                            Pegasus who is staring dreamily at MightyE, her hands clutched next to her face, which 
                             is painted with a large admiring smile.
                             
                             You wake up some time later, having been tossed unconscious into the street.
-                            TXT,
+                            HTML,
                     ],
-                ]
+                ],
+                properties: [
+                    "colors" => [
+                        "title" => "light-magenta",
+                        "stage" => "dark-magenta",
+                        "highlight" => "light-magenta",
+                        "voice" => "dark-cyan",
+                        "player" => "dark-magenta",
+                    ],
+                ],
             ),
             "bank" => new Scene(
                 title: "Ye Olde Bank",
@@ -243,30 +294,48 @@ class SceneFixtures extends Fixture
                     {{ tellerName }}, a petite woman in an immaculately tailored business dress, greets you from behind reading 
                     spectacles with polished silver frames.
                     
-                    <<Greetings, my good lady>>, you greet her, <<Might I inquire as to my balance this fine day?>>
+                    <l:voice player>Greetings, my good lady</l:voice>, you greet her, <l:voice player>Might I inquire as to my balance this fine day?</l:voice>
                     
-                    {{ tellerName }} blinks for a moment and then smiles. <<Hmm, {{ character.name }}, let's see .....>> she mutters 
+                    {{ tellerName }} blinks for a moment and then smiles. <l:voice>Hmm, <l:highlight>{{ character.name }}</l:highlight>, let's see .....</l:voice> she mutters 
                     as she scans down a page in her ledger.
 
                     {% if goldInBank > 0 %}
-                        <<Ah, yes, here we are. You have {{ goldInBank }} gold in our prestigous bank. Is there anything else I can do for you?>>
+                        <l:voice>Ah, yes, here we are. You have <l:highlight>{{ goldInBank }}</l:highlight> gold in our prestigous bank. Is there anything else I can do for you?</l:voice>
                     {% elseif goldInBank < 0 %}
-                        <<Ah, yes, here we are. You have a depth of {{ goldInBank|abs }} gold that you own to our prestigous bank. Is there anything else I can do for you?>>
+                        <l:voice>Ah, yes, here we are. You have a depth of <l:highlight>{{ goldInBank|abs }}</l:highlight> gold that you own to our prestigous bank. Is there anything else I can do for you?</l:voice>
                     {% else %}
-                        <<No, I'm afraid you currently do not own an account with our bank. Do you want to open one?>>
+                        <l:voice>No, I'm afraid you currently do not own an account with our bank. Do you want to open one?</l:voice>
                     {% endif %}
                     Twig,
                 templateClass: BankTemplate::class,
                 templateConfig: new BankTemplateType()->getDefaultData(),
+                properties: [
+                    "colors" => [
+                        "title" => "light-yellow",
+                        "stage" => "dark-yellow",
+                        "highlight" => "light-yellow",
+                        "voice" => "dark-cyan",
+                        "player" => "dark-magenta",
+                    ],
+                ],
             ),
             "training" => new Scene(
                 title: "Bluspring's Warrior Training",
                 description: /* @lang Twig */ <<<Twig
                     The sound of conflict surrounds you. The clang of weapons in grisly battle inspires your warrior heart.
-                    {{ master.name }} stands ready to evaluate you.
+                    <l:highlight>{{ master.name }}</l:highlight> stands ready to evaluate you.
                     Twig,
                 templateClass: TrainingTemplate::class,
                 templateConfig: new TrainingTemplateType()->getDefaultData(),
+                properties: [
+                    "colors" => [
+                        "title" => "light-white",
+                        "stage" => "dark-white",
+                        "highlight" => "light-yellow",
+                        "voice" => "dark-cyan",
+                        "player" => "dark-magenta",
+                    ],
+                ],
             ),
             "dragon" => new Scene(
                 title: "Seek out the Green Dragon",
@@ -290,6 +359,15 @@ class SceneFixtures extends Fixture
                     Twig,
                 templateClass: DragonTemplate::class,
                 templateConfig: new DragonTemplateType()->getDefaultData(),
+                properties: [
+                    "colors" => [
+                        "title" => "light-red",
+                        "stage" => "dark-red",
+                        "highlight" => "light-green",
+                        "voice" => "light-yellow",
+                        "player" => "dark-magenta",
+                    ],
+                ],
             ),
             "inn" => new Scene(
                 title: 'The Boar\'s Head Inn',
@@ -297,15 +375,24 @@ class SceneFixtures extends Fixture
                     You duck into a dim tavern that you know well. The pungent aroma of pipe tobacco fills the air.
                     
                     {% if gender.partner == 'male' %}
-                        You wave to several patrons that you know, and wink at {{ patron.male }}, {{ patronBanter.male }}.
+                        You wave to several patrons that you know, and wink at <l:highlight>{{ patron.male }}</l:highlight>, {{ patronBanter.male }}.
                     {% else %}
-                        You wave to several patrons that you know, and wink at {{ patron.female }}, {{ patronBanter.female }}.
+                        You wave to several patrons that you know, and wink at <l:highlight>{{ patron.female }}</l:highlight>, {{ patronBanter.female }}.
                     {% endif %}
-                    {{ innKeeper }} the innkeeper stands behind his counter, chatting with someone. You can't quite make out what he is
+                    <l:highlight>{{ innKeeper }}</l:highlight> the innkeeper stands behind his counter, chatting with someone. You can't quite make out what he is
                     saying, but it's something about {{ innKeeperBanter }}.
                     Twig,
                 templateClass: InnTemplate::class,
                 templateConfig: new InnTemplateType()->getDefaultData(),
+                properties: [
+                    "colors" => [
+                        "title" => "light-purple",
+                        "stage" => "dark-magenta",
+                        "highlight" => "light-green",
+                        "voice" => "light-yellow",
+                        "player" => "dark-magenta",
+                    ],
+                ],
             )
         ];
 
