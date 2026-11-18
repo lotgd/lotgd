@@ -29,9 +29,14 @@ class Paragraph
             return "";
         }
 
+        $colors = $this->scene->getProperty("colors");
+
         $classes = [];
 
-        $classes[] = "stage-" . $this->scene->getProperty("stageColor") ?? "";
+        $classes[] = $colors["stage"] ? "stage-" . $colors["stage"] : "";
+        $classes[] = $colors["voice"] ? "stage-voice-" . $colors["voice"] : "";
+        $classes[] = $colors["highlight"] ? "stage-highlight-" . $colors["highlight"] : "";
+        $classes[] = $colors["player"] ? "stage-player-voice-" . $colors["player"] : "";
 
         return implode(" ", $classes);
     }
