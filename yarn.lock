@@ -884,6 +884,21 @@
   dependencies:
     tslib "^2.4.0"
 
+"@fontsource/alegreya-sans@^5.3.0":
+  version "5.3.0"
+  resolved "https://registry.yarnpkg.com/@fontsource/alegreya-sans/-/alegreya-sans-5.3.0.tgz#2a92e66f911b47e37e90ad13bfd7ba13a3093870"
+  integrity sha512-Uf0RbuwzhSS3NQrBFcRzEUm7TxDQW3qdAbQ6JIOhsIW6V+YN2dqlR99lhfEE38R3GHgMCMJBzqSp7aJxhNXSOw==
+
+"@fontsource/alegreya@^5.3.0":
+  version "5.3.0"
+  resolved "https://registry.yarnpkg.com/@fontsource/alegreya/-/alegreya-5.3.0.tgz#32650e6e664ee0ed496770202c8cffb5bd7344f0"
+  integrity sha512-YCsp9dHYfMNdggXxinMMS0nkGlZkzs2MvPL7qPVjSO4DM1uJ29hmKEdTC/fBP+2K4Aa+4Z44JuOQz05eDcvNJA==
+
+"@fontsource/mea-culpa@^5.3.0":
+  version "5.3.0"
+  resolved "https://registry.yarnpkg.com/@fontsource/mea-culpa/-/mea-culpa-5.3.0.tgz#44d4a1dcfcf4665ffd2452be92a146427cce35ba"
+  integrity sha512-6q+hKysgvaiICbRK5YYiD8lOpdp4LS4p+J5Y0YYmox+ySK1oVjH29f2JMN1B/mW69c7Bh2QfVlsC0NvTiui+RQ==
+
 "@hotwired/stimulus-webpack-helpers@^1.0.1":
   version "1.0.1"
   resolved "https://registry.yarnpkg.com/@hotwired/stimulus-webpack-helpers/-/stimulus-webpack-helpers-1.0.1.tgz#4cd74487adeca576c9865ac2b9fe5cb20cef16dd"

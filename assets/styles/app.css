@@ -26,6 +26,7 @@
 
         h1 {
             @apply text-xl lg:text-2xl font-bold;
+            @apply font-title;
         }
 
         nav {

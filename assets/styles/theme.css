@@ -1,5 +1,12 @@
+@import "@fontsource/alegreya-sans";
+@import "@fontsource/alegreya";
+@import "@fontsource/mea-culpa";
 
 @theme {
+    --font-sans: "Alegreya Sans", sans-serif;
+    --font-serif: "Alegreya", serif;
+    --font-title: "Mea Culpa", "Alegreya", serif;
+
     --color-primary: #003300;
     --color-primary-light: #009900;
     --color-primary-subtle: hsl(120 35% 69%);
