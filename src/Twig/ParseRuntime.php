@@ -102,11 +102,11 @@ class ParseRuntime implements RuntimeExtensionInterface
         array $context,
     ): string {
         // Remove any html tags
-        $text = strip_tags($text, allowed_tags: ["p", "l:voice", "l:highlight", "l:act"]);
+        $text = strip_tags($text, allowed_tags: ["p", "l:voice", "l:highlight", "l:act", "l:quote"]);
 
         try {
             $document = HTMLDocument::createFromString("<l:root>" . $text . "</l:root>", options: LIBXML_HTML_NOIMPLIED);
-        } catch (ErrorException $e) {
+        } catch (\Throwable $e) {
             $this->logger->error("Issues parsing scene: {$e->getMessage()}", context: [
                 'text' => $text,
             ]);
@@ -120,6 +120,10 @@ class ParseRuntime implements RuntimeExtensionInterface
                     if (!in_array($attributeName, ["player"])) {
                         $element->removeAttribute($attributeName);
                     }
+                } elseif ($element->tagName === "L:QUOTE") {
+                    if (!in_array($attributeName, ["type"])) {
+                        $element->removeAttribute($attributeName);
+                    }
                 } else {
                     $element->removeAttribute($attributeName);
                 }
@@ -130,10 +134,14 @@ class ParseRuntime implements RuntimeExtensionInterface
             $voiceElement->outerHTML = '“'. $voiceElement->outerHTML. '”';
         }
 
-        /*foreach ($document->querySelectorAll('l\:highlight') as $highlightElement) {
-        }*/
+        foreach ($document->querySelectorAll("l\:quote") as $quoteElement) {
+            $quoteElement->outerHTML = match($quoteElement->getAttribute("type")) {
+                "double" => '“'. $quoteElement->outerHTML. '”',
+                default => '‘'. $quoteElement->outerHTML. '’'
+            };
+        }
 
-        return $document->firstChild->innerHTML;
+        return $document->firstElementChild->innerHTML;
     }
 
     public function normalizeLineBreaks(string $text): string
