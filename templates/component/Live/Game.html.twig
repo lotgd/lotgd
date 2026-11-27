@@ -35,6 +35,7 @@
 
                 {% for paragraph in this.stage.paragraphs %}
                     {% do [component_name, component_vars] = paragraph|getComponent %}
+                    {% set component_vars = component_vars|merge({scene: this.stage.scene}) %}
                     {{ component(component_name, component_vars) }}
 
                     {# <twig:Paragraph :paragraph="paragraph" :scene="this.stage.scene" /> #}

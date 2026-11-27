@@ -142,7 +142,7 @@ readonly class StatsHandler
         $this->addDefense($event->character, 1*$deltaLevel);
 
         // Add alert
-        $event->stage->addParagraph(new AlertParagraph(
+        $event->stage?->addParagraph(new AlertParagraph(
             id: "lotgd2.paragraph.statsHandler.levelUpAlert",
             text: "You gain <l:highlight>1 point</l:highlight> in both <l:highlight>attack</l:highlight> and <l:highlight>defense</l:highlight>.",
         ));

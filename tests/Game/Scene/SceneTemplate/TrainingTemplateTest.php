@@ -5,6 +5,7 @@ namespace LotGD2\Tests\Game\Scene\SceneTemplate;
 
 use LotGD2\Entity\Action;
 use LotGD2\Entity\ActionGroup;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Battle\BattleState;
 use LotGD2\Entity\Battle\FighterInterface;
 use LotGD2\Entity\Mapped\Attachment;
@@ -42,12 +43,13 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 #[CoversClass(TrainingTemplate::class)]
 #[UsesClass(Action::class)]
 #[UsesClass(ActionGroup::class)]
+#[UsesClass(AlertParagraph::class)]
 #[UsesClass(BattleState::class)]
 #[UsesClass(CharacterChangeEvent::class)]
 #[UsesClass(DiceBag::class)]
+#[UsesClass(HandlerRegistry::class)]
 #[UsesClass(Paragraph::class)]
 #[UsesClass(SimpleStageParameterEvent::class)]
-#[UsesClass(HandlerRegistry::class)]
 class TrainingTemplateTest extends TestCase
 {
     public function testGetContext(): void
@@ -701,7 +703,7 @@ class TrainingTemplateTest extends TestCase
 
         // Expectations
         $stage->expects($this->once())->method(PropertyHook::set("paragraphs"))->willReturnCallback(function (array $paragraphs) {
-            $this->assertCount(1, $paragraphs);
+            $this->assertCount(2, $paragraphs);
             $this->assertSame("lotgd2.paragraph.trainingTemplate.onFightWon", $paragraphs[0]->id);
             $this->assertStringContainsString("You have defeated", $paragraphs[0]->text);
 

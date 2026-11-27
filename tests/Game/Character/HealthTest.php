@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace LotGD2\Tests\Game\Character;
 
 use LotGD2\Entity\Action;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Mapped\Character;
 use LotGD2\Entity\Mapped\Scene;
 use LotGD2\Entity\Mapped\Stage;
@@ -25,15 +26,16 @@ use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\FormBuilderInterface;
 
 #[CoversClass(HealthHandler::class)]
-#[UsesClass(Character::class)]
-#[UsesClass(Stage::class)]
-#[UsesClass(Paragraph::class)]
 #[UsesClass(Action::class)]
-#[UsesClass(Scene::class)]
+#[UsesClass(AlertParagraph::class)]
+#[UsesClass(Character::class)]
 #[UsesClass(CharacterChangeEvent::class)]
-#[UsesClass(FormExtensionEvent::class)]
-#[UsesClass(StageChangeEvent::class)]
 #[UsesClass(DiceBag::class)]
+#[UsesClass(FormExtensionEvent::class)]
+#[UsesClass(Paragraph::class)]
+#[UsesClass(Scene::class)]
+#[UsesClass(Stage::class)]
+#[UsesClass(StageChangeEvent::class)]
 #[AllowMockObjectsWithoutExpectations]
 final class HealthTest extends TestCase
 {

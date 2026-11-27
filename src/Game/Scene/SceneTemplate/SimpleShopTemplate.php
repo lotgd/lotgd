@@ -127,7 +127,7 @@ class SimpleShopTemplate implements SceneTemplateInterface
         $this->stage->addAttachment(
             $attachment, [
                 "buyActionId" => $buyAction->id,
-                "inventory" => $this->scene->templateConfig["items"],
+                "inventory" => $this->scene->templateConfig["items"] ?? [],
             ]
         );
     }
