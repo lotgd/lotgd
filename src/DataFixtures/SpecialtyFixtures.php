@@ -93,6 +93,9 @@ class SpecialtyFixtures extends Fixture
                 ],
                 configuration: [
                 ],
+                properties: [
+                    "color" => "light-dark",
+                ]
             ),
             new Specialty(
                 name: "Mystical Powers",
@@ -174,6 +177,9 @@ class SpecialtyFixtures extends Fixture
                 ],
                 configuration: [
                 ],
+                properties: [
+                    "color" => "light-cyan",
+                ]
             ),
             new Specialty(
                 name: "Thievery",
@@ -223,7 +229,7 @@ class SpecialtyFixtures extends Fixture
                             name: "Hidden Attack",
                             activatesAt: ProtoBuff::ACTIVATES_ON_DEFENSE_TURN,
                             rounds: 5,
-                            startMessage: "With the skill of an expert thief, you virtually dissapear, and attack {{ badGuy.name }} from a safer vantage point.",
+                            startMessage: "With the skill of an expert thief, you virtually disappear, and attack {{ badGuy.name }} from a safer vantage point.",
                             roundMessage: "{{ badGuy.name}} cannot locate you.",
                             endMessage: "Your victim has located you.",
                             badGuyAttackModifier: 0.,
@@ -237,7 +243,7 @@ class SpecialtyFixtures extends Fixture
                             name: "Backstab",
                             activatesAt: ProtoBuff::ACTIVATES_ON_BOTH_TURNS,
                             rounds: 5,
-                            startMessage: "Using your skills as a thief, dissapear behind {{ badGuy.name }} and slide a thin blade between its vertibrae!",
+                            startMessage: "Using your skills as a thief, disappear behind {{ badGuy.name }} and slide a thin blade between its vertebrae!",
                             roundMessage: "Your attack is multiplied, as is your defense!",
                             endMessage: "Your victim won't be so likely to let you get behind it again!",
                             goodGuyAttackModifier: 3.,
@@ -247,6 +253,9 @@ class SpecialtyFixtures extends Fixture
                 ],
                 configuration: [
                 ],
+                properties: [
+                    "color" => "light-yellow",
+                ]
             ),
         ];
 

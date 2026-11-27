@@ -11,6 +11,8 @@ use Dunglas\DoctrineJsonOdm\Type\JsonDocumentType;
 use LotGD2\Doctrine\ClassNameType;
 use LotGD2\Entity\Battle\ProtoBuff;
 use LotGD2\Entity\Character\SpecialtySkill;
+use LotGD2\Entity\Common\PropertyTrait;
+use LotGD2\Entity\Contract\PropertyInterface;
 use LotGD2\Game\Race\RaceInterface;
 use LotGD2\Repository\SpecialtyRepository;
 use Stringable;
@@ -21,8 +23,10 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 #[ORM\Entity(repositoryClass: SpecialtyRepository::class)]
 #[ORM\Index(fields: ["name"])]
-class Specialty implements Stringable
+class Specialty implements Stringable, PropertyInterface
 {
+    use PropertyTrait;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -33,8 +37,9 @@ class Specialty implements Stringable
      * @param string|null $description
      * @param string|null $selectionText
      * @param null|class-string<RaceInterface<TConfig>> $className
-     * @param array $configuration
      * @param array $skills
+     * @param array $configuration
+     * @param array<string, mixed>|null $properties
      */
     public function __construct(
         #[ORM\Column(length: 255)]
@@ -83,6 +88,13 @@ class Specialty implements Stringable
         public array $configuration = [] {
             get => $this->configuration;
             set => $value;
+        },
+
+        #[ORM\Column(type: Types::JSONB)]
+        #[Assert\NotBlank()]
+        public ?array $properties = [] {
+            get => $this->properties;
+            set(?array $value) => $value;
         },
     ) {
 

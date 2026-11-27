@@ -5,6 +5,7 @@ namespace LotGD2\Tests\Game\Handler;
 
 use LotGD2\Entity\Action;
 use LotGD2\Entity\ActionGroup;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Battle\BattleState;
 use LotGD2\Entity\Battle\Buff;
 use LotGD2\Entity\Battle\FighterInterface;
@@ -35,24 +36,25 @@ use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Stopwatch\Stopwatch;
 
 #[CoversClass(SpecialtyHandler::class)]
-#[UsesClass(Character::class)]
-#[UsesClass(Specialty::class)]
-#[UsesClass(CharacterSpecialty::class)]
-#[UsesClass(SpecialtySkill::class)]
-#[UsesClass(Stage::class)]
-#[UsesClass(Scene::class)]
-#[UsesClass(DiceBag::class)]
-#[UsesClass(Paragraph::class)]
 #[UsesClass(Action::class)]
 #[UsesClass(ActionGroup::class)]
-#[UsesClass(Buff::class)]
-#[UsesClass(ProtoBuff::class)]
-#[UsesClass(BattleState::class)]
-#[UsesClass(CharacterChangeEvent::class)]
-#[UsesClass(StageChangeEvent::class)]
+#[UsesClass(AlertParagraph::class)]
 #[UsesClass(BattleNavigationChangeEvent::class)]
 #[UsesClass(BattleSkillActivationEvent::class)]
+#[UsesClass(BattleState::class)]
+#[UsesClass(Buff::class)]
 #[UsesClass(BuffHandler::class)]
+#[UsesClass(Character::class)]
+#[UsesClass(CharacterChangeEvent::class)]
+#[UsesClass(CharacterSpecialty::class)]
+#[UsesClass(DiceBag::class)]
+#[UsesClass(Paragraph::class)]
+#[UsesClass(ProtoBuff::class)]
+#[UsesClass(Scene::class)]
+#[UsesClass(Specialty::class)]
+#[UsesClass(SpecialtySkill::class)]
+#[UsesClass(Stage::class)]
+#[UsesClass(StageChangeEvent::class)]
 #[UsesFunction("LotGD2\array_filter_class")]
 #[AllowMockObjectsWithoutExpectations]
 class SpecialtyHandlerTest extends TestCase

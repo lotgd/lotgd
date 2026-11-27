@@ -3,10 +3,16 @@ declare(strict_types=1);
 
 namespace LotGD2\Entity\Character;
 
+use LotGD2\Entity\Common\PropertyTrait;
+use LotGD2\Entity\Contract\PropertyInterface;
 use LotGD2\Entity\Mapped\Specialty;
 use Stringable;
 
-class CharacterSpecialty implements Stringable
+/**
+ * @uses PropertyTrait<array<string, mixed>>
+ * @implements PropertyInterface<array<string, mixed>>
+ */
+class CharacterSpecialty implements Stringable, PropertyInterface
 {
     public ?int $id;
     public ?string $name;
@@ -17,6 +23,16 @@ class CharacterSpecialty implements Stringable
 
     public int $level = 0;
     public int $uses = 0;
+
+    /**
+     * @var array<string, mixed>
+     */
+    public ?array $properties = null {
+        get => $this->properties;
+        set => $value;
+    }
+
+    use PropertyTrait;
 
     /**
      * Represents a selected specialty on a character.
@@ -33,6 +49,7 @@ class CharacterSpecialty implements Stringable
             $this->name = $specialty->name;
             $this->className = $specialty->className;
             $this->configuration = $specialty->configuration;
+            $this->properties = $specialty->properties;
         }
     }
 

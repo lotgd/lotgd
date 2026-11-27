@@ -152,9 +152,9 @@ class SceneFixtures extends Fixture
                             of these contraptions do. MightyE looks at you and says, <l:voice>I'll give you 
                             <l:highlight>{{ amount }}</l:highlight> trade-in value for your 
                             <l:highlight>{{ item }}</l:highlight>. Just click on the weapon you wish to buy, what ever 
-                            <l:highlight>click</l:highlight> means</l:voice>, and looks utterly confused. He stands 
+                            <l:quote>click</l:quote> means</l:voice>, and looks utterly confused. He stands 
                             there for a few seconds, snapping his fingers and wondering if that is what is meant by 
-                            <l:highlight>click</l:highlight>>, before returning to his work: stand there and looking good.
+                            <l:quote>click</l:quote>, before returning to his work: stand there and looking good.
                             HTML,
                         "itemNotFound" => <<<TXT
                             MightyE looks at you, confused for a second, then realizes that 
@@ -234,14 +234,14 @@ class SceneFixtures extends Fixture
                             
                             Noticing for a moment that you are browsing her wares, she glances at your 
                             <l:highlight>{{ item }}</l:highlight> and says that she'll give you 
-                            <l:highlight>{{ amount }}</l:highlight> for them.
+                            <l:highlight>{{ amount }} gold</l:highlight> for them.
                             HTML,
                         "itemNotFound" => <<<HTML
                             Pegasus looks at you, confused for a second, then realizes that 
                             you've apparently taken one too many bonks on the head, and nods and smiles.
                             HTML,
                         "buy" => <<<HTML
-                            Pegasus takes your gold, and much to your surprise she also takes your {item} and 
+                            Pegasus takes your gold, and much to your surprise she also takes your <l:highlight>{{ item }}</l:highlight> and 
                             promptly puts a price on it, setting it neatly on another stack of clothes.
                             
                             In return, she hands you a beautiful new <l:highlight>{{ newitem }}</l:highlight>.
@@ -276,7 +276,7 @@ class SceneFixtures extends Fixture
                         "stage" => "dark-magenta",
                         "highlight" => "light-magenta",
                         "voice" => "dark-cyan",
-                        "player" => "dark-magenta",
+                        "player" => "light-white",
                     ],
                 ],
             ),

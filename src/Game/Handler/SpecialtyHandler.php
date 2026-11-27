@@ -6,6 +6,7 @@ namespace LotGD2\Game\Handler;
 use LotGD2\Attribute\PropertyHandler;
 use LotGD2\Entity\Action;
 use LotGD2\Entity\ActionGroup;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Battle\Buff;
 use LotGD2\Entity\Character\CharacterSpecialty;
 use LotGD2\Entity\Mapped\Character;
@@ -514,26 +515,32 @@ class SpecialtyHandler implements DiceBagAwareInterface
 
         if ($deltaLevel > 0) {
             $mainSpecialty = $this->getMainCharacterSpecialty($event->character);
+
+            if (!$mainSpecialty) {
+                return;
+            }
+
             $hasMoreUses = $this->incrementMainSpecialty($event->character, $deltaLevel);
 
-            $event->stage?->addParagraph(new Paragraph(
+            $event->stage?->addParagraph(new AlertParagraph(
                 id: "lotgd2.paragraph.SpecialtyHandler.specialtyIncrement",
-                text: <<<TXT
-                    You gain {{ level == 1 ? "a" : level }} level in {{ specialtyName }} to {{ specialtyLevel}},
+                text: /* @lang Twig */ <<<Twig
+                    You gain <l:highlight>{{ level == 1 ? "a" : level }} level</l:highlight> in <l:highlight>{{ specialtyName }}</l:highlight> and reach <l:highlight>level {{ specialtyLevel }}</l:highlight>,
                     {% if hasMoreUses %}
-                        you gain an extra use point!
+                        and you gain an <l:highlight>extra use point!</l:highlight>
                     {% else %}
-                        only {{ levelsUntilNext }} more skill levels until you gain an extra use point!
+                        only <l:highlight>{{ levelsUntilNext }}</l:highlight> more skill levels until you gain an extra use point!
                     {% endif %}
                     
-                    TXT,
+                    Twig,
                 context: [
                     "level" => $deltaLevel,
                     "specialtyName" => $mainSpecialty->name,
                     "specialtyLevel" => $mainSpecialty->level,
                     "hasMoreUses" => $hasMoreUses,
                     "levelsUntilNext" => 3 - ($mainSpecialty->level%3),
-                ]
+                ],
+                color: $mainSpecialty->getProperty("color") ?? "light-cyan",
             ));
         }
     }
