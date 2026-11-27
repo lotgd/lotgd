@@ -3,7 +3,11 @@ declare(strict_types=1);
 
 namespace LotGD2\Twig;
 
+use LotGD2\Entity\AlertParagraph as AlertParagraphEntity;
+use LotGD2\Entity\Paragraph as ParagraphEntity;
 use LotGD2\Game\Random\DiceBag;
+use LotGD2\Twig\Component\AlertParagraph;
+use LotGD2\Twig\Component\Paragraph;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
@@ -29,7 +33,24 @@ class LotGDExtension extends AbstractExtension
                 } else {
                     return (string) $value;
                 }
-            })
+            }),
+            new TwigFilter("getComponent", function(object $paragraph) {
+                if ($paragraph instanceof AlertParagraphEntity) {
+                    return [
+                        AlertParagraph::class, [
+                            "paragraph" => $paragraph
+                        ],
+                    ];
+                } elseif ($paragraph instanceof ParagraphEntity) {
+                    return [
+                        Paragraph::class, [
+                            "paragraph" => $paragraph
+                        ]
+                    ];
+                }
+
+                throw new \LogicException("Component not found for object of type " . get_class($paragraph));
+            }, ['is_safe' => ['html']]),
         ];
     }
 

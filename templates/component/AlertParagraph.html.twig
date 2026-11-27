@@ -1,0 +1,9 @@
+<div {{ attributes.defaults({
+    "class": "lotgd-stage-paragraph " ~ colorClasses
+}) }}>
+    <div class="alert-paragraph">
+        {{ paragraph.text|parse({
+            "character": character,
+        }|merge(paragraph.context))|raw }}
+    </div>
+</div>

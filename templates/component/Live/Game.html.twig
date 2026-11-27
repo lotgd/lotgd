@@ -34,7 +34,10 @@
                 <h2 class="{{ this.stage.scene.properties.colors.title is defined ? "color-" ~ this.stage.scene.properties.colors.title : "" }}">{{ this.stage.title }}</h2>
 
                 {% for paragraph in this.stage.paragraphs %}
-                    <twig:Paragraph :paragraph="paragraph" :scene="this.stage.scene" />
+                    {% do [component_name, component_vars] = paragraph|getComponent %}
+                    {{ component(component_name, component_vars) }}
+
+                    {# <twig:Paragraph :paragraph="paragraph" :scene="this.stage.scene" /> #}
                 {% endfor %}
 
                 {# Attachments #}

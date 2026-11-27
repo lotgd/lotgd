@@ -14,6 +14,24 @@
             color: var(--stage-playerVoice-color);
         }
     }
+
+    .alert-paragraph {
+        @apply w-full;
+        @apply border rounded-md border-[--stage-alert-color];
+        @apply p-3;
+        color: var(--stage-alert-color);
+        @apply bg-black/33;
+        @apply shadow-lg;
+        @apply text-shadow-lg;
+
+        p l\:highlight {
+            /**
+                Highlights in alert paragraphs should be highlighted with the same color as
+                the outside.x
+            */
+            color: var(--stage-alert-color);
+        }
+    }
 }
 
 @utility stage-* {
@@ -32,14 +50,20 @@
     --stage-playerVoice-color: --value(--color-*);
 }
 
+@utility stage-alert-* {
+    --stage-alert-color: --value(--color-*);
+}
+
 @theme {
     --stage-color: var(--color-light-white);
     --stage-highlight-color: var(--color-light-yellow);
     --stage-voice-color: var(--color-dark-green);
     --stage-playerVoice-color: var(--color-dark-cyan);
+    --stage-alert-color: var(--color-light-cyan);
 }
 
 @source inline("stage-{light,dark}-{red,orange,yellow,lime,green,cyan,bluecyan,blue,purple,magenta,black,white,grey}");
 @source inline("stage-voice-{light,dark}-{red,orange,yellow,lime,green,cyan,bluecyan,blue,purple,magenta,black,white,grey}");
 @source inline("stage-highlight-{light,dark}-{red,orange,yellow,lime,green,cyan,bluecyan,blue,purple,magenta,black,white,grey}");
 @source inline("stage-playerVoice-{light,dark}-{red,orange,yellow,lime,green,cyan,bluecyan,blue,purple,magenta,black,white,grey}");
+@source inline("stage-alert-{light,dark}-{red,orange,yellow,lime,green,cyan,bluecyan,blue,purple,magenta,black,white,grey}");
