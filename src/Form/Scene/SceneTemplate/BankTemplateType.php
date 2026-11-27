@@ -137,18 +137,18 @@ class BankTemplateType extends AbstractType implements TypeProvidesDefaultDataIn
             "maxGoldInBank" => 10000,
             "turnsLeftBeforeInterest" => 4,
             "text" => [
-                "deposit" => <<<TXT
-                    {{ tellerName }} records your deposit of {{ amount }} gold in her ledger.
+                "deposit" => <<<HTML
+                    <l:highlight>{{ tellerName }}</l:highlight> records your deposit of <l:highlight>{{ amount }} gold</l:highlight> in her ledger.
                     {% if goldinbank < 0 %} 
-                         <<Thank you, {{ character.name }}. You now have a debt of {{ goldInBank|abs }} gold to the bank and {{ goldInHand }} gold in hand.>>
+                         <l:voice>Thank you, <l:highlight>{{ character.name }}</l:highlight>. You now have a debt of <l:highlight>{{ goldInBank|abs }} gold</l:highlight> to the bank and <l:highlight>{{ goldInHand }} gold</l:highlight> in hand.</l:voice>
                     {% else %}
-                         <<Thank you, {{ character.name }}. You now have a balance of {{ goldInBank }} gold in the bank and {{ goldInHand }} gold in hand.>>
+                         <l:voice>Thank you, <l:highlight>{{ character.name }}</l:highlight>. You now have a balance of <l:highlight>{{ goldInBank }} gold</l:highlight> in the bank and <l:highlight>{{ goldInHand }} gold</l:highlight> in hand.</l:voice>
                     {% endif %}
-                    TXT,
-                "withdraw" => <<<TXT
-                    {{ tellerName }} records your withdrawal of {{ amount }} gold in her ledger.
-                    <<Thank you, {{ character.name }}. You now have a balance of {{ goldInBank }} gold in the bank and {{ goldInHand }} gold in hand.>>
-                    TXT,
+                    HTML,
+                "withdraw" => <<<HTML
+                    <l:highlight>{{ tellerName }}</l:highlight> records your withdrawal of <l:highlight>{{ amount }} gold</l:highlight> in her ledger.
+                    <l:voice>Thank you, <l:highlight>{{ character.name }}</l:highlight>. You now have a balance of <l:highlight>{{ goldInBank }} gold</l:highlight> in the bank and <l:highlight>{{ goldInHand }} gold</l:highlight> in hand.</l:voice>
+                    HTML,
             ],
         ];
     }

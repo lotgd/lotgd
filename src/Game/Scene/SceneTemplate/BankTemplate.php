@@ -5,12 +5,12 @@ namespace LotGD2\Game\Scene\SceneTemplate;
 
 use LotGD2\Attribute\TemplateType;
 use LotGD2\Entity\Action;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Mapped\Character;
 use LotGD2\Entity\Mapped\Stage;
 use LotGD2\Entity\Paragraph;
 use LotGD2\Event\StageChangeEvent;
 use LotGD2\Form\Scene\SceneTemplate\BankTemplateType;
-use LotGD2\Game\GameStateService;
 use LotGD2\Game\Handler\HandlerRegistry;
 use LotGD2\Game\Handler\WealthHandler;
 use LotGD2\Game\Handler\HealthHandler;
@@ -230,27 +230,32 @@ class BankTemplate implements SceneTemplateInterface
             $interest = (int)round($interestRate * $goldInBank);
 
             $text = null;
+            $color = "light-yellow";
 
             if ($goldInBank < 0) {
                 // Character has dept
                 if ($goldInBank < -$maxGoldInBank) {
                     // Character owes a dept larger than the limit; let's not bankrupt him further.
                     $interest = 0;
-                    $text = "The bank <.{{ bankName }}.> forgoes their right to collect interest on your dept. You owe enough money already.";
+                    $text = "The bank <l:highlight>{{ bankName }}</l:highlight> forgoes their right to collect interest on your dept. <l:highlight>You owe enough money already.</l:highlight>";
+                    $color = "light-orange";
                 } else {
-                    $text = "The bank <.{{ bankName }}.>'s interest rate today is {{ bankInterestRate }}%. Your dept increases by an additional {{ bankInterest|abs }} gold.";
+                    $text = "The bank <l:highlight>{{ bankName }}</l:highlight>'s interest rate today is <l:highlight>{{ bankInterestRate }}%</l:highlight>. <l:highlight>Your dept increases by an additional {{ bankInterest|abs }} gold</l:highlight>.";
+                    $color = "light-red";
                 }
             } elseif ($goldInBank > 0) {
                 // Character has money
                 if ($goldInBank > $maxGoldInBank) {
                     // Character has more gold than the maximum; the bank does not pay out interest.
                     $interest = 0;
-                    $text = "The bank <.{{ bankName }}.> does not pay out your interest to retain solvency. You have already enough savings.";
+                    $text = "The bank <l:highlight>{{ bankName }}</l:highlight> does not pay out your interest to retain solvency. <l:highlight>You have already enough savings.</l:highlight>";
+                    $color = "light-orange";
                 } elseif ($turnsLeftBeforeInterest >= 0 && $turnsLeftBeforeInterest <= $this->handlerRegistry->get(HealthHandler::class)->getTurns($event->characterBefore)) {
                     $interest = 0;
-                    $text = "The bank <.{{ bankName }}.>'s interest rate today is {{ bankInterestRate }}%, but you will not earn interest. This bank only gives interest to those who work.";
+                    $text = "The bank <l:highlight>{{ bankName }}</l:highlight>'s interest rate today is <l:highlight>{{ bankInterestRate }}%</l:highlight>, but you will not earn interest. <l:highlight>This bank only gives interest to those who work.</l:highlight>";
+                    $color = "light-orange";
                 } else {
-                    $text = "The bank <.{{ bankName }}.>'s interest rate today is {{ bankInterestRate }}%. You earned {{ bankInterest|abs }} gold interest.";
+                    $text = "The bank <l:highlight>{{ bankName }}</l:highlight>'s interest rate today is <l:highlight>{{ bankInterestRate }}%</l:highlight>. You earned <l:highlight>{{ bankInterest|abs }} gold interest</l:highlight>.";
                 }
             }
 
@@ -261,10 +266,11 @@ class BankTemplate implements SceneTemplateInterface
             ];
 
             if ($text) {
-                $event->stage->addParagraph(new Paragraph(
+                $event->stage->addParagraph(new AlertParagraph(
                     id: "lotgd2.paragraph.BankTemplate.onNewDay",
                     text: $text,
                     context: $context,
+                    color: $color,
                 ));
             }
 
