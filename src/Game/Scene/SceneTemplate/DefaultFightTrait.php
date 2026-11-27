@@ -71,7 +71,7 @@ trait DefaultFightTrait
             ),
             new Paragraph(
                 id: Stage::SceneText,
-                text: $this->scene->description,
+                text: $event->scene->description,
             )
         ];
 
@@ -132,9 +132,9 @@ trait DefaultFightTrait
         $event->stage->paragraphs = [
             new Paragraph(
                 id: "lotgd.paragraph.DefaultFightTrait.onFightWon",
-                text:<<<TEXT
-                    You have slain <.{{ badGuy.name }}.>. {% if textDefeated %}<<{{ textDefeated }}>>{% endif %}
-                    TEXT,
+                text:<<<HTML
+                    You have slain <l:highlight>{{ badGuy.name }}</l:highlight>. {% if textDefeated %}<l:voice>{{ textDefeated }}</l:voice>{% endif %}
+                    HTML,
                 context: [
                     "badGuy" => $battleState->badGuy,
                     "textDefeated" => $battleState->badGuy->kwargs["textDefeated"] ?? null,
