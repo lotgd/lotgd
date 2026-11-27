@@ -182,10 +182,10 @@ class FightTemplate implements SceneTemplateInterface
                 $this->stage->paragraphs = [
                     new Paragraph(
                         id: "lotgd2.paragraph.fightTemplate.fightCharacterIsSurprised",
-                        text: <<<TXT
+                        text: <<<HTML
                             You walk through the forest, looking for a monster to fight against. Suddenly, 
-                            a <.{{ badGuy.name }}.> appears, ready to fight you with its weapon <.{{ badGuy.weapon }}.>.    
-                            TXT,
+                            a <l:highlight>{{ badGuy.name }}</l:highlight> appears, ready to fight you with its weapon <l:highlight>{{ badGuy.weapon }}</l:highlight>.    
+                            HTML,
                         context: [
                             "badGuy" => $battleState->badGuy,
                         ]
@@ -196,12 +196,12 @@ class FightTemplate implements SceneTemplateInterface
                 $this->stage->paragraphs = [
                     new Paragraph(
                         id: "lotgd2.paragraph.fightTemplate.fightCreatureIsSurprised",
-                        text: <<<TXT
+                        text: <<<HTML
                             You walk through the forest, looking for a monster to fight against. After a while, you encounter 
-                            a <.{{ badGuy.name }}.>, wielding its weapon <.{{ badGuy.weapon }}.>.
+                            a <l:highlight>{{ badGuy.name }}</l:highlight> wielding its weapon <l:highlight>{{ badGuy.weapon }}</l:highlight>.
                             
                             It has not yet spotted you, allowing you a surprise attack  
-                            TXT,
+                            HTML,
                         context: [
                             "badGuy" => $battleState->badGuy,
                         ]
