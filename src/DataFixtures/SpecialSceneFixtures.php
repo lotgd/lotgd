@@ -17,12 +17,10 @@ class SpecialSceneFixtures extends Fixture
         $scenes = [
             "stumbleBearTrap" => new Scene(
                 title: "You stumbled! - Bear Trap",
-                description: <<< TXT
+                description: /* @lang twig */ <<<Twig
                     You are striving through the forest, only a tiny bit less careful than usually. And - of course! - 
                     you step in a bear trap. You can free yourself, but the wound is deep.
-                    
-                    You lose {{ damage }} health points!
-                    TXT,
+                    Twig,
                 templateClass: StumbleSpecialTemplate::class,
                 templateConfig: [
                     "damageChance" => new Chance(100, 100),
@@ -34,12 +32,10 @@ class SpecialSceneFixtures extends Fixture
             ),
             "stumbleFall" => new Scene(
                 title: "You stumbled! - Manure",
-                description: <<< TXT
+                description: /* @lang twig */ <<<Twig
                     What a bad luck! You slip on something and hurt yourself as you fall.
                     You notice a smell like manure. Horse manure!
-                    
-                    You lose {{ damage }} health points!
-                    TXT,
+                    Twig,
                 templateClass: StumbleSpecialTemplate::class,
                 templateConfig: [
                     "damageChance" => new Chance(100, 100),
@@ -51,16 +47,14 @@ class SpecialSceneFixtures extends Fixture
             ),
             "stumbleOldMan" => new Scene(
                 title: "You stumbled! - Old Man",
-                description: <<< TXT
+                description: /* @lang twig */ <<<Twig
                     {% if somethingHappened %}
                         An old man hits you violently with a cane, giggles, and runs away.
-                        
-                        You lose {{ damage }} health points!
                     {% else %}
                         An old man tries to hit you with his cane, but he misses.
                         He... grunts disappointed and runs away.
                     {% endif %}
-                    TXT,
+                    Twig,
                 templateClass: StumbleSpecialTemplate::class,
                 templateConfig: [
                     "damageChance" => new Chance(50, 100),

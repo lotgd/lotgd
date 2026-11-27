@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace LotGD2\Game\Scene\SceneTemplate\Special;
 
 use LotGD2\Attribute\TemplateType;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\DataObject\Chance;
 use LotGD2\Entity\Mapped\Stage;
 use LotGD2\Entity\Paragraph;
@@ -61,17 +62,20 @@ class StumbleSpecialTemplate extends SpecialTemplate
 
             $this->healthHandler->heal($this->character, -$damage);
 
+            $this->stage->addParagraph(new AlertParagraph(
+                id: "lotgd2.paragraph.Special.StumbleSpecial.damage",
+                text: "You took <l:highlight>{{ damage }}</l:highlight> damage.",
+                context: ["damage" => $damage],
+                color: "light-red",
+            ));
+
             $this->stage->paragraphs[Stage::SceneText]?->addContext("damage", $damage);
 
             if (!$this->healthHandler->isAlive($this->character)) {
-                $this->stage->addParagraph(new Paragraph(
+                $this->stage->addParagraph(new AlertParagraph(
                     id: "lotgd2.paragraph.Special.StumbleSpecial.died",
-                    text: "You died!!!"
-                ));
-
-                $this->stage->addParagraph(new Paragraph(
-                    id: "lotgd2.paragraph.Special.StumbleSpecial.deathMessage",
-                    text: "Luckily, you did not loose any gold or experience.",
+                    text: "<l:highlight>You died!</l:highlight> Luckily, you did not loose any gold or experience.",
+                    color: "dark-red",
                 ));
             }
         } else {
