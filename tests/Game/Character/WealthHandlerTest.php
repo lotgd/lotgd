@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace LotGD2\Tests\Game\Character;
 
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Battle\BattleState;
 use LotGD2\Entity\Battle\FighterInterface;
 use LotGD2\Entity\Character\LootBag;
@@ -35,6 +36,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 #[UsesClass(LootBagEvent::class)]
 #[UsesClass(LootBag::class)]
 #[UsesClass(Paragraph::class)]
+#[UsesClass(AlertParagraph::class)]
 #[UsesClass(DiceBag::class)]
 #[UsesClass(FormExtensionEvent::class)]
 #[UsesClass(CharacterChangeEvent::class)]

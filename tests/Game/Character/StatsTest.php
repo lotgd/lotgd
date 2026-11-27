@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace LotGD2\Tests\Game\Character;
 
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Battle\BattleState;
 use LotGD2\Entity\Battle\FighterInterface;
 use LotGD2\Entity\Character\EquipmentItem;
@@ -34,6 +35,7 @@ use Psr\Log\LoggerInterface;
 #[UsesClass(BattleState::class)]
 #[UsesClass(Stage::class)]
 #[UsesClass(Paragraph::class)]
+#[UsesClass(AlertParagraph::class)]
 #[UsesClass(CharacterChangeEvent::class)]
 #[UsesClass(DiceBag::class)]
 class StatsTest extends TestCase

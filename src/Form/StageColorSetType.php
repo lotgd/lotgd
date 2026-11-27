@@ -7,7 +7,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 
 /**
- * @extends AbstractType<string, string>
+ * @extends AbstractType<string>
  */
 class StageColorSetType extends AbstractType
 {

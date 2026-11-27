@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace LotGD2\Tests\Game\Scene\SceneTemplate;
 
 use LotGD2\Entity\Action;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Mapped\Attachment;
 use LotGD2\Entity\Mapped\Character;
 use LotGD2\Entity\Mapped\Scene;
@@ -38,6 +39,7 @@ use Symfony\Component\Stopwatch\Stopwatch;
 #[UsesClass(Action::class)]
 #[UsesClass(DiceBag::class)]
 #[UsesClass(Paragraph::class)]
+#[UsesClass(AlertParagraph::class)]
 #[UsesClass(BankTemplateType::class)]
 #[UsesClass(HealthHandler::class)]
 class BankTemplateTest extends TestCase
