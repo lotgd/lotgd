@@ -5,6 +5,7 @@ namespace LotGD2\Tests\Game\Scene\SceneTemplate;
 
 use LotGD2\Entity\Action;
 use LotGD2\Entity\ActionGroup;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Battle\Buff;
 use LotGD2\Entity\DataObject\InnFlirtOption;
 use LotGD2\Entity\DataObject\ValueRange;
@@ -59,6 +60,7 @@ use Symfony\Component\Validator\Constraints\Range;
 #[UsesClass(Stage::class)]
 #[UsesClass(StageChangeEvent::class)]
 #[UsesClass(ValueRange::class)]
+#[UsesClass(AlertParagraph::class)]
 class InnTemplateTest extends TestCase
 {
     public function testConstants(): void

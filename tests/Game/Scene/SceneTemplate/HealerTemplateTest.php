@@ -5,6 +5,7 @@ namespace LotGD2\Tests\Game\Scene\SceneTemplate;
 
 use LotGD2\Entity\Action;
 use LotGD2\Entity\ActionGroup;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Mapped\Character;
 use LotGD2\Entity\Mapped\Scene;
 use LotGD2\Entity\Mapped\Stage;
@@ -29,6 +30,7 @@ use Symfony\Bundle\SecurityBundle\Security;
 #[UsesClass(ActionGroup::class)]
 #[UsesClass(DiceBag::class)]
 #[UsesClass(Paragraph::class)]
+#[UsesClass(AlertParagraph::class)]
 #[AllowMockObjectsWithoutExpectations]
 class HealerTemplateTest extends TestCase
 {
@@ -42,7 +44,8 @@ class HealerTemplateTest extends TestCase
                 "onEntryAndDamaged" => "You need healing. Price is {{ price }} gold.",
                 "onEntryAndHealthy" => "You are healthy already.",
                 "onEntryAndOverhealed" => "You are overhealed!",
-                "onHealEnoughGold" => "You have been healed for {{ amount }} points!",
+                "onHealEnoughGold" => "Healing costs {{ price }} gold!",
+                "onHealAlert" => "You have been healed for {{ amount }} points!",
                 "onHealNotEnoughGold" => "Not enough gold! Need {{ price }} gold."
             ]
         ];
@@ -227,15 +230,23 @@ class HealerTemplateTest extends TestCase
         $stage->expects($this->once())
             ->method(PropertyHook::set("paragraphs"))
             ->willReturnCallback(function (array $paragraphs) use ($stage) {
-                $this->assertCount(1, $paragraphs);
+                $this->assertCount(2, $paragraphs);
                 $paragraph = $paragraphs[0];
 
                 $this->assertSame("lotgd2.paragraph.healerTemplate.onHealEnoughGold", $paragraph->id);
-                $this->assertSame('You have been healed for {{ amount }} points!', $paragraph->text);
+                $this->assertSame('Healing costs {{ price }} gold!', $paragraph->text);
                 $this->assertEquals([
                     "price" => 100,
-                    "amount" => 50
+                    "amount" => 50,
                 ], $paragraph->context);
+
+                $alertParagraph = $paragraphs[1];
+                $this->assertSame("lotgd2.paragraph.healerTemplate.onHealAlert", $alertParagraph->id);
+                $this->assertSame('You have been healed for {{ amount }} points!', $alertParagraph->text);
+                $this->assertEquals([
+                    "price" => 100,
+                    "amount" => 50,
+                ], $alertParagraph->context);
 
                 return $stage;
             });
@@ -634,15 +645,23 @@ class HealerTemplateTest extends TestCase
         $stage->expects($this->once())
             ->method(PropertyHook::set("paragraphs"))
             ->willReturnCallback(function (array $paragraphs) use ($stage) {
-                $this->assertCount(1, $paragraphs);
+                $this->assertCount(2, $paragraphs);
                 $paragraph = $paragraphs[0];
 
                 $this->assertSame("lotgd2.paragraph.healerTemplate.onHealEnoughGold", $paragraph->id);
-                $this->assertSame('You have been healed for {{ amount }} points!', $paragraph->text);
+                $this->assertSame('Healing costs {{ price }} gold!', $paragraph->text);
                 $this->assertEquals([
                     "price" => 50,
                     "amount" => 30,
                 ], $paragraph->context);
+
+                $alertParagraph = $paragraphs[1];
+                $this->assertSame("lotgd2.paragraph.healerTemplate.onHealAlert", $alertParagraph->id);
+                $this->assertSame('You have been healed for {{ amount }} points!', $alertParagraph->text);
+                $this->assertEquals([
+                    "price" => 50,
+                    "amount" => 30,
+                ], $alertParagraph->context);
 
                 return $stage;
             });
@@ -723,15 +742,24 @@ class HealerTemplateTest extends TestCase
         $stage->expects($this->once())
             ->method(PropertyHook::set("paragraphs"))
             ->willReturnCallback(function (array $paragraphs) use ($stage) {
-                $this->assertCount(1, $paragraphs);
+                $this->assertCount(2, $paragraphs);
+                $this->assertCount(2, $paragraphs);
                 $paragraph = $paragraphs[0];
 
                 $this->assertSame("lotgd2.paragraph.healerTemplate.onHealEnoughGold", $paragraph->id);
-                $this->assertSame('You have been healed for {{ amount }} points!', $paragraph->text);
+                $this->assertSame('Healing costs {{ price }} gold!', $paragraph->text);
                 $this->assertEquals([
                     "price" => 0,
                     "amount" => 30,
                 ], $paragraph->context);
+
+                $alertParagraph = $paragraphs[1];
+                $this->assertSame("lotgd2.paragraph.healerTemplate.onHealAlert", $alertParagraph->id);
+                $this->assertSame('You have been healed for {{ amount }} points!', $alertParagraph->text);
+                $this->assertEquals([
+                    "price" => 0,
+                    "amount" => 30,
+                ], $alertParagraph->context);
 
                 return $stage;
             });

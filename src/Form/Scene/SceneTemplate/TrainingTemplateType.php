@@ -89,34 +89,36 @@ class TrainingTemplateType extends AbstractType implements TypeProvidesDefaultDa
         return [
             "campLeader" => "Bluspring",
             "text" => [
-                "maxLevelReached" => <<<TXT
+                "maxLevelReached" => /* @lang Twig */ <<<Twig
                     You stroll into the battle grounds. Younger warriors huddle together and point as you pass by.
-                    You know this place well. {{ campLeader }}  hails you, and you grasp their hand firmly. There 
-                    is nothing left for you here but memories. You remain a moment longer, and look at the warriors 
-                    in training before you turn to return to the village.
-                    TXT,
-                "askExperience" => <<<TXT
-                    You approach {{ master.name }} timidly and inquire as to your standing in the class.
+                    You know this place well. <l:highlight>{{ campLeader }}</l:highlight>  hails you, and you grasp their 
+                    hand firmly. There is nothing left for you here but memories. You remain a moment longer, and look 
+                    at the warriors in training before you turn to return to the village.
+                    Twig,
+                "askExperience" => /* @lang Twig */ <<<Twig
+                    You approach <l:highlight>{{ master.name }}</l:highlight> timidly and inquire as to your standing 
+                    in the class.
                     {% if experience >= requiredExperience %}
-                        They say, <<Gee, your muscles are getting bigger than mine...>>
+                        They say, <l:quote>Gee, your muscles are getting bigger than mine...</l:quote>
                     {% else %}
-                        They state that you will need {{ requiredExperience - experience }} more experience 
-                        before you are ready to challenge him in battle.
+                        They state that you will need <l:highlight>{{ requiredExperience - experience }}</l:highlight> 
+                        more experience before you are ready to challenge him in battle.
                     {% endif %}
-                    TXT,
-                "seenMaster" => <<<TXT
+                    Twig,
+                "seenMaster" => /* @lang Twig */ <<<Twig
                     You think that, perhaps, you've seen enough of your master for today, the lessons you learned 
                     earlier prevent you from so willingly subjecting yourself to that sort of humiliation again.
-                    TXT,
-                "absoluteDefeat" => <<<TXT
-                    You ready your {{ weapon }} and {{ armor }} and approach {{ master.name }}.
+                    Twig,
+                "absoluteDefeat" => /* @lang Twig */ <<<Twig
+                    You ready your <l:highlight>{{ weapon }}</l:highlight> and <l:highlight>{{ armor }}</l:highlight> 
+                    and approach <l:highlight>{{ master.name }}</l:highlight>.
                     
                     A small crowd of onlookers has gathered, and you briefly notice the smiles on their faces, 
                     but you feel confident. You bow before them, and execute a perfect spin-attack, only to 
-                    realize that you are holding NOTHING! {{ master.name }} stands before you holding your weapon.
-                    Meekly you retrieve your {{ weapon }} , and slink out of the training grounds to the sound 
-                    of boisterous guffaws.
-                    TXT,
+                    realize that you are holding NOTHING! <l:highlight>{{ master.name }}</l:highlight> stands before you 
+                    holding your weapon. Meekly you retrieve your <l:highlight>{{ weapon }}</l:highlight> , and slink 
+                    out of the training grounds to the sound of boisterous guffaws.
+                    Twig,
             ]
         ];
     }

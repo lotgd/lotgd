@@ -94,39 +94,39 @@ class SimpleShopTemplateType extends AbstractType implements TypeProvidesDefault
                 ["name" => "Round stone", "strength" => 1, "price" => 49],
             ],
             "text" => [
-                "peruse" => <<<TXT
-                    You stroll up to the counter and try your best to look like you know what most 
-                    of these contraptions do. MightyE looks at you and says, <<I'll give you {{ amount }} trade-in 
-                    value for your {{ item }}. Just click on the weapon you wish to buy, what ever <.click.> 
-                    means>>, and looks utterly confused. He stands there for a few seconds, snapping his 
-                    fingers and wondering if that is what is meant by <.click.>, before returning to his 
-                    work: stand there and looking good.
-                    TXT,
-                "itemNotFound" => <<<TXT
+                "peruse" => /* @lang Twig */ <<<Twig
+                    You stroll up to the counter and try your best to look like you know what most of these contraptions 
+                    do. MightyE looks at you and says, <l:voice>I'll give you <l:highlight>{{ amount }}</l:highlight> 
+                    trade-in value for your <l:highlight>{{ item }}</l:highlight>. Just click on the weapon you wish to 
+                    buy, what ever <l:quote>click</l:quote> means</l:voice>, and looks utterly confused. He stands there 
+                    for a few seconds, snapping his fingers and wondering if that is what is meant by 
+                    <l:quote>click</l:quote>, before returning to his work: stand there and looking good.
+                    Twig,
+                "itemNotFound" => /* @lang Twig */ <<<Twig
                     MightyE looks at you, confused for a second, then realizes that 
                     you've apparently taken one too many bonks on the head, and nods and smiles.
-                    TXT,
-                "buy" => <<<TXT
-                    MightyE takes your {{ item }} and promptly puts a price on it, setting it out for 
-                    display with the rest of his weapons.
+                    Twig,
+                "buy" => /* @lang Twig */ <<<Twig
+                    MightyE takes your <l:highlight>{{ item }}</l:highlight> and promptly puts a price on it, setting 
+                    it out for display with the rest of his weapons.
                     
-                    In return, he hands you a shiny new {{ newitem }} which you swoosh around the room, nearly 
-                    taking off MightyE's head, which he deftly ducks; you're not the first person to exuberantly 
-                    try out a new weapon.
-                    TXT,
-                "notEnoughGold" => <<<TXT
-                    Waiting until MightyE looks away, you reach carefully for the {{ newitem }}, which you silently 
-                    remove from the rack upon which it sits. Secure in your theft, you turn around and head for the 
-                    door, swiftly, quietly, like a ninja, only to discover that upon reaching the door, the ominous 
-                    MightyE stands, blocking your exit. You execute a flying kick. Mid-flight, you hear the <<SHING>> 
-                    of a sword leaving its sheath… your foot is gone. You land on your stump, and MightyE stands 
-                    in the doorway, claymore once again in its back holster, with no sign that it had been used, 
-                    his arms folded menacingly across his burly chest. <<Perhaps you'd like to pay for that?>> 
-                    is all he has to say as you collapse at his feet, lifeblood staining the planks under your 
-                    remaining foot.
+                    In return, he hands you a shiny new <l:highlight>{{ newitem }}</l:highlight> which you swoosh 
+                    around the room, nearly taking off MightyE's head, which he deftly ducks; you're not the first 
+                    person to exuberantly try out a new weapon.
+                    Twig,
+                "notEnoughGold" => /* @lang Twig */ <<<Twig
+                    Waiting until MightyE looks away, you reach carefully for the 
+                    <l:highlight>{{ newitem }}</l:highlight>, which you silently remove from the rack upon which it sits. 
+                    Secure in your theft, you turn around and head for the door, swiftly, quietly, like a ninja, only 
+                    to discover that upon reaching the door, the ominous MightyE stands, blocking your exit. You 
+                    execute a flying kick. Mid-flight, you hear the <l:voice>SHING</l:voice> of a sword leaving its 
+                    sheath… your foot is gone. You land on your stump, and MightyE stands in the doorway, claymore once 
+                    again in its back holster, with no sign that it had been used, his arms folded menacingly across 
+                    his burly chest. <l:voice>Perhaps you'd like to pay for that?</l:voice> is all he has to say as you 
+                    collapse at his feet, lifeblood staining the planks under your remaining foot.
                     
                     You wake up some time later, having been tossed unconscious into the street.
-                    TXT,
+                    Twig,
             ],
         ];
     }

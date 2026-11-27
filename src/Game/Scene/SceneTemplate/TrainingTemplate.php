@@ -6,6 +6,7 @@ namespace LotGD2\Game\Scene\SceneTemplate;
 use LotGD2\Attribute\TemplateType;
 use LotGD2\Entity\Action;
 use LotGD2\Entity\ActionGroup;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Battle\BattleState;
 use LotGD2\Entity\Mapped\Character;
 use LotGD2\Entity\Mapped\Scene;
@@ -276,31 +277,31 @@ class TrainingTemplate implements SceneTemplateInterface
      */
     public function onFightWon(SimpleStageParameterEvent $event, BattleState $battleState): void
     {
-        $this->levelUp($event->character, stage: $event->stage);
-
         $event->stage->paragraphs = [
             new Paragraph(
                 id: "lotgd2.paragraph.trainingTemplate.onFightWon",
-                text: <<<TEXT
-                    You have defeated your master, <.{{ badGuy.name }}.>. {% if textDefeated %}<<{{ textDefeated }}>>{% endif %}
-                    
-                    You level up! You are now on level {{ character.level }}.
-                    
-                    Your max health is now {{ maxHealth }}. Your attack and defense both increase by one.
+                text: /* @lang Twig */ <<<Twig
+                    You have defeated your master, <l:highlight>{{ badGuy.name }}</l:highlight>. {% if textDefeated %}<l:voice>{{ textDefeated }}</l:voice>{% endif %}
                     
                     {% if character.level < 15 %}
                         You now have a new master.
                     {% else %}
                         Nobody is stronger than you.
                     {% endif %}
-                    TEXT,
+                    Twig,
                 context: [
                     "campLeader" => $event->scene->templateConfig["campLeader"],
                     "badGuy" => $battleState->badGuy,
-                    "maxHealth" => $this->handlerRegistry->get(HealthHandler::class)->getMaxHealth($event->character),
                 ]
+            ),
+            new AlertParagraph(
+                id: "lotgd2.paragraph.trainingTemplate.levelUpAlert",
+                text: "You level up! You are now on level <l:highlight>{{ character.level }}</l:highlight>.",
             )
         ];
+
+        // Event must be called after paragraphs are set.
+        $this->levelUp($event->character, stage: $event->stage);
 
         $this->setSeenMaster($event->character, false);
         $this->logger->debug("Character {$event->character->id} won against his master and is now on level {$event->character->level}.");
@@ -411,9 +412,9 @@ class TrainingTemplate implements SceneTemplateInterface
         if ($cheat === "unseeMaster") {
             $this->setSeenMaster($character, false);
         } elseif ($cheat === "levelUp") {
-            $this->levelUp($character);
+            $this->levelUp($character, stage: $this->stage);
         } elseif ($cheat === "level15") {
-            $this->levelUp($character, 15);
+            $this->levelUp($character, 15, stage: $this->stage);
         }
     }
 

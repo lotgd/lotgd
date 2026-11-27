@@ -6,6 +6,7 @@ namespace LotGD2\Game\Scene\SceneTemplate;
 use LotGD2\Attribute\TemplateType;
 use LotGD2\Entity\Action;
 use LotGD2\Entity\ActionGroup;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Battle\Buff;
 use LotGD2\Entity\DataObject\InnFlirtOption;
 use LotGD2\Entity\Mapped\Character;
@@ -232,9 +233,10 @@ class InnTemplate implements SceneTemplateInterface
                         //
                         if ($this->diceBag->chance(75)) {
                             $this->logger->debug("{$this->character} drunk alcohol and feels healthy");
-                            $this->stage->addParagraph(new Paragraph(
+                            $this->stage->addParagraph(new AlertParagraph(
                                 id: self::Paragraphs["drunkAlcohol"],
-                                text: "You feel healthy!"
+                                text: "You feel healthy!",
+                                color: "light-lime",
                             ));
 
                             $this->handlerRegistry->get(HealthHandler::class)->heal(
@@ -243,9 +245,10 @@ class InnTemplate implements SceneTemplateInterface
                             );
                         } else {
                             $this->logger->debug("{$this->character} drunk alcohol and feels vigorous");
-                            $this->stage->addParagraph(new Paragraph(
+                            $this->stage->addParagraph(new AlertParagraph(
                                 id: self::Paragraphs["drunkAlcohol"],
-                               text:  "You feel vigorous!"
+                                text:  "You feel vigorous!",
+                                color: "light-lime",
                             ));
 
                             $this->handlerRegistry->get(HealthHandler::class)->addTurns($this->character, 1);

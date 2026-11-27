@@ -7,6 +7,9 @@ use LotGD2\Entity\Mapped\Character;
 use LotGD2\Entity\Mapped\Stage;
 use Symfony\Contracts\EventDispatcher\Event;
 
+/**
+ * Event dispatched when a character changes.
+ */
 class CharacterChangeEvent extends Event
 {
     /**

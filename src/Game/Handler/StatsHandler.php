@@ -128,8 +128,24 @@ readonly class StatsHandler
     {
         $deltaLevel = $event->character->level - $event->characterBefore->level;
 
+        // Set proper defaults
+        if ($event->character->getProperty(self::AttackPropertyName) === null) {
+            $this->setAttack($event->character,  $this->getAttack($event->characterBefore));
+        }
+
+        if ($event->character->getProperty(self::DefensePropertyName) === null) {
+            $this->setDefense($event->character,  $this->getDefense($event->characterBefore));
+        }
+
+        // Increase attack and defense
         $this->addAttack($event->character, 1*$deltaLevel);
         $this->addDefense($event->character, 1*$deltaLevel);
+
+        // Add alert
+        $event->stage->addParagraph(new AlertParagraph(
+            id: "lotgd2.paragraph.statsHandler.levelUpAlert",
+            text: "You gain <l:highlight>1 point</l:highlight> in both <l:highlight>attack</l:highlight> and <l:highlight>defense</l:highlight>.",
+        ));
     }
 
     #[AsEventListener(event: DragonTemplate::OnCharacterReset)]

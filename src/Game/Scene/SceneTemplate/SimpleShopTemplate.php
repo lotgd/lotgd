@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace LotGD2\Game\Scene\SceneTemplate;
 
+use Doctrine\ORM\EntityNotFoundException;
 use LotGD2\Attribute\TemplateType;
 use LotGD2\Entity\Action;
 use LotGD2\Entity\ActionGroup;
@@ -12,6 +13,7 @@ use LotGD2\Entity\Mapped\Stage;
 use LotGD2\Entity\Paragraph;
 use LotGD2\Form\Scene\SceneTemplate\SimpleShopTemplateType;
 use LotGD2\Game\Handler\EquipmentHandler;
+use LotGD2\Game\Handler\HandlerRegistry;
 use LotGD2\Game\Handler\WealthHandler;
 use LotGD2\Game\Scene\SceneAttachment\SimpleShopAttachment;
 use LotGD2\Game\Stage\ActionService;
@@ -51,8 +53,7 @@ class SimpleShopTemplate implements SceneTemplateInterface
         private readonly AttachmentRepository $attachmentRepository,
         private readonly LoggerInterface      $logger,
         private readonly ActionService        $actionService,
-        private readonly EquipmentHandler     $equipment,
-        private readonly WealthHandler        $gold,
+        private readonly HandlerRegistry      $handlerRegistry,
     ) {
     }
 
@@ -79,11 +80,14 @@ class SimpleShopTemplate implements SceneTemplateInterface
     {
         $this->logger->debug("Called SimpleShopTemplate::peruseAction");
 
+        $wealth = $this->handlerRegistry->get(WealthHandler::class);
+        $equipment = $this->handlerRegistry->get(EquipmentHandler::class);
+
         $slot = ($this->scene->templateConfig["type"]??null) === "armor" ? EquipmentHandler::ArmorSlot : EquipmentHandler::WeaponSlot;
 
-        $attachment = $this->attachmentRepository->findOneByAttachmentClass(SimpleShopAttachment::class);
-
-        if (is_null($attachment)) {
+        try {
+            $attachment = $this->attachmentRepository->getOneByAttachmentClass(SimpleShopAttachment::class);
+        } catch (EntityNotFoundException $e) {
             $this->logger->critical("SimpleShopAttachment disappeared (scene: {$this->scene->id})", context: [
                 "scene" => $this->scene,
                 "class" => SimpleShopAttachment::class,
@@ -102,12 +106,12 @@ class SimpleShopTemplate implements SceneTemplateInterface
             return;
         }
 
-        $this->logger->debug("Add SimpleShopAttachment (id={$attachment->id})");
+        $this->logger->debug("Add SimpleShopAttachment to Scene (id={$attachment->id})");
 
         $buyAction = new Action($this->scene, parameters: ["op" => "buy"]);
         $this->actionService->addHiddenAction($this->stage, $buyAction);
 
-        $oldItem = $this->equipment->getItemInSlot($this->character, $slot);
+        $oldItem = $equipment->getItemInSlot($this->character, $slot);
 
         $this->stage->paragraphs = [
             new Paragraph(
@@ -132,6 +136,9 @@ class SimpleShopTemplate implements SceneTemplateInterface
     {
         $this->logger->debug("Called SimpleShopTemplate::buyAction");
 
+        $wealth = $this->handlerRegistry->get(WealthHandler::class);
+        $equipment = $this->handlerRegistry->get(EquipmentHandler::class);
+
         $itemId = (int)($this->action->getParameters()[SimpleShopAttachment::ActionParameterName] ?? -1);
         $inventory = $this->scene->templateConfig["items"]??[];
         $item = $inventory[$itemId] ?? null;
@@ -153,11 +160,11 @@ class SimpleShopTemplate implements SceneTemplateInterface
                 value: $item["price"],
             );
 
-            $oldItem = $this->equipment->getItemInSlot($this->character, $slot);
+            $oldItem = $equipment->getItemInSlot($this->character, $slot);
 
-            if ($this->gold->getGold($this->character) + $this->getTradeInValue($oldItem?->getValue() ?? 0) >= $equipmentItem->getValue()) {
-                $this->equipment->setItemInSlot($this->character, $slot, $equipmentItem);
-                $this->gold->addGold($this->character, -($equipmentItem->getValue() - $this->getTradeInValue($oldItem?->getValue() ?? 0)));
+            if ($wealth->getGold($this->character) + $this->getTradeInValue($oldItem?->getValue() ?? 0) >= $equipmentItem->getValue()) {
+                $equipment->setItemInSlot($this->character, $slot, $equipmentItem);
+                $wealth->addGold($this->character, -($equipmentItem->getValue() - $this->getTradeInValue($oldItem?->getValue() ?? 0)));
 
                 $paragraph = new Paragraph(
                     id: self::Paragraph["buy"],

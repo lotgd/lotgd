@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace LotGD2\Game\Handler;
 
 use LotGD2\Attribute\PropertyHandler;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Mapped\Character;
 use LotGD2\Entity\Paragraph;
 use LotGD2\Event\CharacterChangeEvent;
@@ -90,7 +91,7 @@ readonly class HealthHandler
 
     public function setMaxHealth(Character $character, int $maxHealth): static
     {
-        $this->logger?->debug("{$character->id}: health set to {$maxHealth} (was {$this->getMaxHealth($character)}) before).");
+        $this->logger?->debug("{$character}: Max health set to {$maxHealth} (was {$this->getMaxHealth($character)}) before).");
         $character->setProperty(static::MaxHealthPropertyName, $maxHealth);
         return $this;
     }
@@ -220,8 +221,28 @@ readonly class HealthHandler
         $deltaLevel = $event->character->level - $event->characterBefore->level;
 
         if ($deltaLevel > 0) {
+            // If the character has not a health property set yet; adding 10 points will add these 10 points _twice_.
+            //  Once indirectly, as getMaxHealth automatically scales with the characters level and will already have
+            //   accounted for the level change.
+            //  Once directly, by addMaxHealth.
+            // Example: If the character turns 2, addMaxHealth will call getMaxHealth which will already return 20 max health.
+            // We fix this now by setting the max health property to the level of the old character
+            if ($event->character->getProperty(self::MaxHealthPropertyName) === null) {
+                $this->setMaxHealth($event->character, $this->getMaxHealth($event->characterBefore));
+            }
+
+            $this->logger?->debug("{$event->character}: HealthHandler: OnCharacterLevelIncrease: DeltaLevel is $deltaLevel.");
             $this->addMaxHealth($event->character, $deltaLevel * 10);
             $this->heal($event->character, null);
+
+            $event->stage->addParagraph(new AlertParagraph(
+                id: "lotgd2.paragraph.healthHandler.levelUpAlert",
+                text: "Your <l:highlight>maximum health</l:highlight> is now <l:highlight>{{ maxHealth }}</l:highlight>.",
+                context: [
+                    "maxHealth" => $this->getMaxHealth($event->character),
+                ],
+                color: "light-green",
+            ));
         }
     }
 

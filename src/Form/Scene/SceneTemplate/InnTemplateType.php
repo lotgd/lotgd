@@ -349,29 +349,29 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
                 "drunkennessLimit" => 66,
                 "texts" => [
                     "intro" => /* @lang Twig */ <<<Twig
-                        {{ innKeeper }} looks at you sort-of sideways like. He never was the sort who would trust a 
+                        <l:highlight>{{ innKeeper }}</l:highlight> looks at you sort-of sideways like. He never was the sort who would trust a 
                         man any farther than he could throw them, which gave dwarves a decided advantage, except in 
-                        provinces where dwarf tossing was made illegal. Cedrik polishes a glass, holds it up to the light 
+                        provinces where dwarf tossing was made illegal. <l:highlight>{{ innKeeper }}</l:highlight> polishes a glass, holds it up to the light 
                         of the door as another patron opens it to stagger out in to the street. He then makes a face, 
-                        spits on the glass and goes back to polishing it. <<What d'ya want?>>, he asks gruffly.
+                        spits on the glass and goes back to polishing it. <l:voice>What d'ya want?</l:voice>, he asks gruffly.
                         Twig,
                     "buyAlcohol" => /* @lang Twig */ <<<Twig
                         {% if drunkenness > maxDrunkenness %}
-                            Pounding your fist on the bar, you demand an ale but {{ innKeeper }} continues to clean 
-                            the glass he was working on. <<You've had enough 
-                            {{ gender.pronouns == "male" ? "lad" : (gender.pronouns == "female" ? "lass" : "kid") }}>>,
+                            Pounding your fist on the bar, you demand an ale but <l:highlight>{{ innKeeper }}</l:highlight> continues to clean 
+                            the glass he was working on. <l:voice>You've had enough 
+                            {{ gender.pronouns == "male" ? "lad" : (gender.pronouns == "female" ? "lass" : "kid") }}</l:voice>,
                             he declares.
                         {% elseif gold >= price%}
-                            Pounding your fist on the bar, you demand an ale. {{ innKeeper }} pulls out a glass, 
+                            Pounding your fist on the bar, you demand an ale. <l:highlight>{{ innKeeper }}</l:highlight> pulls out a glass, 
                             and pours a foamy ale from a tapped barrel behind him. He slides it down the bar, and you 
                             catch it with your warrior-like reflexes.
                             
                             Turning around, you take a big chug of the hearty draught, and give
-                            {{ gender.partner == "male" ? patron.male : patron.female }} an ale-foam mustache smile.
+                            <l:highlight>{{ gender.partner == "male" ? patron.male : patron.female }}</l:highlight> an ale-foam mustache smile.
                         {% else %}
-                            Pounding your fist on the bar, you demand an ale and put {{ gold }} gold on the table.
-                            {{ innKeeper }} looks at you and shares his head. <<That's not nearly enough,
-                            {{ gender.pronouns == "male" ? "lad" : (gender.pronouns == "female" ? "lass" : "kid") }}>>.
+                            Pounding your fist on the bar, you demand an ale and put <l:highlight>{{ gold }} gold</l:highlight> on the table.
+                            <l:highlight>{{ innKeeper }}</l:highlight> looks at you and shakes his head. <l:voice>That's not nearly enough,
+                            {{ gender.pronouns == "male" ? "lad" : (gender.pronouns == "female" ? "lass" : "kid") }}</l:voice>.
                         {% endif %}
                         Twig,
                 ],
@@ -382,36 +382,38 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
 
                 "friend" => [
                     "intro" => /* @lang Twig */ <<<Twig
-                        {{ patron.male }} looks at you expectantly.
+                        <l:highlight>{{ patron.male }}</l:highlight> looks at you expectantly.
                         Twig,
                     "judge" => /* @lang Twig */ <<<Twig
-                        {{ patron.male }} looks you up and down very seriously. Only a friend can be truly honest, and that is why 
+                        <l:highlight>{{ patron.male }}</l:highlight> looks you up and down very seriously. Only a friend can be truly honest, and that is why 
                         you asked him. Finally she reaches a conclusion and states
                         {% if charm <= 0 %}
-                            <<You make me glad I'm not not into you!>>
+                            <l:voice>You make me glad I'm not not into you!</l:voice>
                         {% elseif charm <= 3 %}
-                            <<I've seen some handsome people in my day, but I'm afraid you aren't one of them.>>
+                            <l:voice>I've seen some handsome people in my day, but I'm afraid you aren't one of them.</l:voice>
                         {% elseif charm <= 6 %}
-                            <<I've seen worse my friend, but only trailing a horse.>>
+                            <l:voice>I've seen worse my friend, but only trailing a horse.</l:voice>
                         {% elseif charm <= 9 %}
-                            <<You're of fairly average appearance, my friend.>>
+                            <l:voice>You're of fairly average appearance, my friend.</l:voice>
                         {% elseif charm <= 12 %}
-                            <<You certainly are something to look at, just don't get too big of a head about it, eh?>>
+                            <l:voice>You certainly are something to look at, just don't get too big of a head about it, eh?</l:voice>
                         {% elseif charm <= 15 %}
-                            <<You're quite a bit better than average!>>
+                            <l:voice>You're quite a bit better than average!</l:voice>
                         {% elseif charm <= 18 %}
-                            <<Few people would be able to resist you!>>
+                            <l:voice>Few people would be able to resist you!</l:voice>
                         {% else %}
-                            <<I hate you, why, you are simply the most beautiful person ever!>>
+                            <l:voice>I hate you, why, you are simply the most beautiful person ever!</l:voice>
+                        {% else %}
+                            <l:voice>I hate you, why, you are simply the most beautiful person ever!</l:voice>
                         {% endif %}
                         Twig,
                 ],
                 "flirt" => [
                     "intro" => /* @lang Twig */ <<<Twig
-                        {{ patron.male }} looks at you expectantly.
+                        <l:highlight>{{ patron.male }}</l:highlight> looks at you expectantly.
                         Twig,
                     "hasSeenLoverMessage" => /* @lang Twig */ <<<Twig
-                        You think you had better not push your luck with {{ patron.male }} today.
+                        You think you had better not push your luck with <l:highlight>{{ patron.male }}</l:highlight> today.
                         Twig,
                 ],
                 "flirts" => [
@@ -419,10 +421,10 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
                         charmRequirement: 2,
                         name: "Wink",
                         successMessage: /* @lang Twig */ <<<Twig
-                            {{ patron.male }} grins a big toothy grin.  My, isn't the dimple in his chin cute??
+                            <l:highlight>{{ patron.male }}</l:highlight> grins a big toothy grin. My, isn't the dimple in his chin cute??
                             Twig,
-                        failureMessage:  <<<Twig
-                            {{ patron.male }} raises an eyebrow at you and asks if you have something in your eye.
+                        failureMessage: /* @lang Twig */ <<<Twig
+                            <l:highlight>{{ patron.male }}</l:highlight> raises an eyebrow at you and asks if you have something in your eye.
                             Twig,
                         addCharmIfSuccessful: true,
                         removeCharmIfFailure: false,
@@ -433,10 +435,10 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
                         charmRequirement: 4,
                         name: "Flutter eyelashes",
                         successMessage: /* @lang Twig */ <<<Twig
-                            {{ patron.male }} smiles at you and says, <<My, what pretty eyes you have.>>
+                            <l:highlight>{{ patron.male }}</l:highlight> smiles at you and says, <l:quote>My, what pretty eyes you have.></l:quote>
                             Twig,
                         failureMessage: /* @lang Twig */ <<<Twig
-                            {{ patron.male }} smiles, and waves... to the person standing behind you.
+                            <l:highlight>{{{ patron.male }}</l:highlight> smiles, and waves... to the person standing behind you.
                             Twig,
                         addCharmIfSuccessful: true,
                         removeCharmIfFailure: false,
@@ -447,10 +449,10 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
                         charmRequirement: 7,
                         name: "Drop Hanky",
                         successMessage: /* @lang Twig */ <<<Twig
-                            {{ patron.male }} bends over and retrieves your hanky, while you admire his firm posterior.
+                            <l:highlight>{{ patron.male }}</l:highlight> bends over and retrieves your hanky, while you admire his firm posterior.
                             Twig,
                         failureMessage: /* @lang Twig */ <<<Twig
-                            {{ patron.male }} bends over and retrieves your hanky, wipes his nose with it, and gives 
+                            <l:highlight>{{ patron.male }}</l:highlight> bends over and retrieves your hanky, wipes his nose with it, and gives 
                             it back.
                             Twig,
                         addCharmIfSuccessful: true,
@@ -462,11 +464,11 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
                         charmRequirement: 11,
                         name: "Ask him to buy you a drink",
                         successMessage: /* @lang Twig */ <<<Twig
-                            {{ patron.male }} places his arm around your waist, and escorts you to the bar where he buys 
+                            <l:highlight>{{ patron.male }}</l:highlight> places his arm around your waist, and escorts you to the bar where he buys 
                             you one of the Inn's fine swills.
                             Twig,
                         failureMessage: /* @lang Twig */ <<<Twig
-                            {{ patron.male }} apologizes, <<I'm sorry, I have no money to spare>> as he turns out his 
+                            <l:highlight>{{ patron.male }}</l:highlight> apologizes, <l:quote>I'm sorry, I have no money to spare></l:quote> as he turns out his 
                             moth-riddled pocket.
                             Twig,
                         addCharmIfSuccessful: true,
@@ -479,12 +481,12 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
                         charmRequirement: 14,
                         name: "Kiss him soundly",
                         successMessage: /* @lang Twig */ <<<Twig
-                            You walk up to {{ patron.male }}, grab him by the shirt, pull him to his feet, and plant 
+                            You walk up to <l:highlight>{{ patron.male }}</l:highlight>, grab him by the shirt, pull him to his feet, and plant 
                             a firm, long kiss right on his handsome lips. He collapses after, hair a bit disheveled, 
                             and short on breath.
                             Twig,
                         failureMessage: /* @lang Twig */ <<<Twig
-                            You duck down to kiss {{ patron.male }} on the lips, but just as you do so, he bends over to tie his shoe.
+                            You duck down to kiss <l:highlight>{{ patron.male }}</l:highlight> on the lips, but just as you do so, he bends over to tie his shoe.
                             Twig,
                         addCharmIfSuccessful: true,
                         removeCharmIfFailure: true,
@@ -496,15 +498,15 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
                         charmRequirement: 18,
                         name: "Completely seduce the bard",
                         successMessage: /* @lang Twig */ <<<Twig
-                            Standing at the base of the stairs, you make a come-hither gesture at {{ patron.male }}. He 
+                            Standing at the base of the stairs, you make a come-hither gesture at <l:highlight>{{ patron.male }}</l:highlight>. He 
                             follows you like a puppy-dog.
                             
                             {% if consumedTurns > 0 %}
-                            You feel exhausted!
+                            <l:highlight>You feel exhausted!</l:highlight>
                             {% endif %}
                             Twig,
                         failureMessage: /* @lang Twig */ <<<Twig
-                            <<I'm sorry, but I have a show in 5 minutes>>
+                            <l:quote>I'm sorry, but I have a show in 5 minutes></l:quote>
                             Twig,
                         addCharmIfSuccessful: true,
                         removeCharmIfFailure: true,
@@ -519,47 +521,47 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
                 "comment" => "who is serving ale to some locals",
                 "friend" => [
                     "intro" => /* @lang Twig */ <<<Twig
-                        You go over to {{ patron.female }} and help her with the ales she is carrying. Once they are passed out,
+                        You go over to <l:highlight>{{ patron.female }}</l:highlight> and help her with the ales she is carrying. Once they are passed out,
                         she takes a cloth and wipes the sweat off of her brow, thanking you much. Of course you didn't 
                         mind, as she is one of your oldest and truest friends!
                         Twig,
                     "gossip" => /* @lang Twig */ <<<Twig
-                        You and {{ patron.female }} gossip quietly for a few minutes about not much at all.
+                        You and <l:highlight>{{ patron.female }}</l:highlight> gossip quietly for a few minutes about not much at all.
                         She offers you a pickle. ou accept, knowing that it's in her nature to do so as a former 
-                        pickle wench. After a few minutes, {{ innKeeper }} begins to cast burning looks your way, and you 
-                        decide you had best let {{ patron.female }} get back to work.
+                        pickle wench. After a few minutes, <l:highlight>{{ innKeeper }}</l:highlight> begins to cast burning looks your way, and you 
+                        decide you had best let <l:highlight>{{ patron.female }}</l:highlight> get back to work.
                         Twig,
                     "judge" => /* @lang Twig */ <<<Twig
-                        {{ patron.female }} looks you up and down very seriously. Only a friend can be truly honest, and that is why 
+                        <l:highlight>{{ patron.female }}</l:highlight> looks you up and down very seriously. Only a friend can be truly honest, and that is why 
                         you asked her. Finally she reaches a conclusion and states
                         {% if charm <= 0 %}
-                            <<Your outfit doesn't leave much to the imagination, but some things are best not thought 
-                            about at all!  Get some less revealing clothes as a public service!>>
+                            <l:quote>Your outfit doesn't leave much to the imagination, but some things are best not thought 
+                            about at all!  Get some less revealing clothes as a public service!</l:quote>
                         {% elseif charm <= 3 %}
-                            <<I've seen some lovely people in my day, but I'm afraid you aren't one of them.>>
+                            <l:quote>I've seen some lovely people in my day, but I'm afraid you aren't one of them.></l:quote>
                         {% elseif charm <= 6 %}
-                            <<I've seen worse my friend, but only trailing a horse.>>
+                            <l:quote>I've seen worse my friend, but only trailing a horse.></l:quote>
                         {% elseif charm <= 9 %}
-                            <<You're of fairly average appearance my friend.>>
+                            <l:quote>You're of fairly average appearance my friend.></l:quote>
                         {% elseif charm <= 12 %}
-                            <<You certainly are something to look at, just don't get too big of a head about it, eh?>>
+                            <l:quote>You certainly are something to look at, just don't get too big of a head about it, eh?</l:quote>
                         {% elseif charm <= 15 %}
-                            <<You're quite a bit better than average!>>
+                            <l:quote>You're quite a bit better than average!></l:quote>
                         {% elseif charm <= 18 %}
-                            <<Few people could count themselves to be in competition with you!>>
+                            <l:quote>Few people could count themselves to be in competition with you!</l:quote>
                         {% else %}
-                            <<I hate you, why, you are simply the most beautiful person ever!>>
+                            <l:quote>I hate you, why, you are simply the most beautiful person ever!</l:quote>
                         {% endif %}
                         Twig,
                 ],
                 "flirt" => [
                     "intro" => /* @lang Twig */ <<<Twig
-                        You stare dreamily across the room at {{ patron.female }}, who leans across a table to serve a 
+                        You stare dreamily across the room at <l:highlight>{{ patron.female }}</l:highlight>, who leans across a table to serve a 
                         patron a drink. In doing so, she shows perhaps a bit more skin than is necessary, but you don't 
                         feel the need to object.
                         Twig,
                     "hasSeenLoverMessage" => /* @lang Twig */ <<<Twig
-                        You think you had better not push your luck with {{ patron.female }} today.
+                        You think you had better not push your luck with <l:highlight>{{ patron.female }}</l:highlight> today.
                         Twig,
                 ],
                 "flirts" => [
@@ -567,10 +569,10 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
                         charmRequirement: 2,
                         name: "Wink",
                         successMessage: /* @lang Twig */ <<<Twig
-                            You wink at {{ patron.female }}, and she gives you a warm smile in return.
+                            You wink at <l:highlight>{{ patron.female }}</l:highlight>, and she gives you a warm smile in return.
                             Twig,
                         failureMessage: /* @lang Twig */ <<<Twig
-                            You wink at {{ patron.female }}, but she pretends not to notice.
+                            You wink at <l:highlight>{{ patron.female }}</l:highlight>, but she pretends not to notice.
                             Twig,
                         addCharmIfSuccessful: true,
                         removeCharmIfFailure: false,
@@ -581,14 +583,14 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
                         charmRequirement: 4,
                         name: "Kiss her hand",
                         successMessage: /* @lang Twig */ <<<Twig
-                            You stroll confidently across the room toward {{ patron.female }}. Taking hold of her hand, 
-                            you kiss it gently, your lips remaining for only a few seconds. {{ patron.female }} blushes 
+                            You stroll confidently across the room toward <l:highlight>{{ patron.female }}</l:highlight>. Taking hold of her hand, 
+                            you kiss it gently, your lips remaining for only a few seconds. <l:highlight>{{ patron.female }}</l:highlight> blushes 
                             and tucks a strand of hair behind her ear as you walk away, then presses the back side of 
                             her hand longingly against her cheek while watching your retreat.
                             Twig,
                         failureMessage: /* @lang Twig */ <<<Twig
-                            You stroll confidently across the room toward {{ patron.female }}. You reach out to grab her 
-                            hand, but {{ patron.female }} takes her hand back and asks if perhaps you'd like a drink.
+                            You stroll confidently across the room toward <l:highlight>{{ patron.female }}</l:highlight>. You reach out to grab her 
+                            hand, but <l:highlight>{{ patron.female }}</l:highlight> takes her hand back and asks if perhaps you'd like a drink.
                             Twig,
                         addCharmIfSuccessful: true,
                         removeCharmIfFailure: false,
@@ -599,12 +601,12 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
                         charmRequirement: 7,
                         name: "Peck her on the lips",
                         successMessage: /* @lang Twig */ <<<Twig
-                            Standing with your back against a wooden column, you wait for {{ patron.female }} to wander 
+                            Standing with your back against a wooden column, you wait for <l:highlight>{{ patron.female }}</l:highlight> to wander 
                             your way when you call her name. She approaches, a hint of a smile on her face. You grab her 
                             chin, lift it slightly, and place a firm but quick kiss on her plump lips.
                             Twig,
                         failureMessage: /* @lang Twig */ <<<Twig
-                            Standing with your back against a wooden column, you wait for {{ patron.female }} to wander 
+                            Standing with your back against a wooden column, you wait for <l:highlight>{{ patron.female }}</l:highlight> to wander 
                             your way when you call her name. She smiles and apologizes, insisting that she is simply too 
                             busy to take a moment from her work.
                             Twig,
@@ -617,13 +619,13 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
                         charmRequirement: 11,
                         name: "Set her on your lap",
                         successMessage: /* @lang Twig */ <<<Twig
-                            Sitting at a table, you wait for {{ patron.female }} to come your way. When she does so, 
+                            Sitting at a table, you wait for <l:highlight>{{ patron.female }}</l:highlight> to come your way. When she does so, 
                             you reach up and grab her firmly by the waist, pulling her down on to your lap. She laughs 
                             and throws her arms around your neck in a warm hug before thumping you on the chest, 
                             standing up, and insisting that she really must get back to work.
                             Twig,
                         failureMessage: /* @lang Twig */ <<<Twig
-                            Sitting at a table, you wait for {{ patron.female }} to come your way. When she does so, 
+                            Sitting at a table, you wait for <l:highlight>{{ patron.female }}</l:highlight> to come your way. When she does so, 
                             you reach up to grab her by the waist, but she deftly dodges, careful not to spill the 
                             drink that she's carrying.
                             Twig,
@@ -637,11 +639,11 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
                         charmRequirement: 14,
                         name: "Grab her backside",
                         successMessage: /* @lang Twig */ <<<Twig
-                            Waiting for {{ patron.female }} to brush by you, you firmly palm her backside. She turns 
+                            Waiting for <l:highlight>{{ patron.female }}</l:highlight> to brush by you, you firmly palm her backside. She turns 
                             and gives you a warm, knowing smile.
                             Twig,
                         failureMessage: /* @lang Twig */ <<<Twig
-                            Waiting for {{ patron.female }} to brush by you, you firmly palm her backside. She turns 
+                            Waiting for <l:highlight>{{ patron.female }}</l:highlight> to brush by you, you firmly palm her backside. She turns 
                             and slaps you across the face. Hard. Perhaps you should go a little slower.
                             Twig,
                         addCharmIfSuccessful: true,
@@ -654,17 +656,17 @@ class InnTemplateType extends AbstractType implements TypeProvidesDefaultDataInt
                         charmRequirement: 18,
                         name: "Carry her upstairs",
                         successMessage: /* @lang Twig */ <<<Twig
-                            Like a whirlwind, you sweep through the inn, grabbing {{ patron.female }}, who throws her 
+                            Like a whirlwind, you sweep through the inn, grabbing <l:highlight>{{ patron.female }}</l:highlight>, who throws her 
                             arms around your neck, and whisk her upstairs to her room there. Not more than 10 minutes 
                             later you stroll down the stairs, smoking a pipe, and grinning from ear to ear.
                             
                             {% if consumedTurns > 0 %}
-                            You feel exhausted!
+                            <l:highlight>You feel exhausted!</l:highlight>
                             {% endif %}
                             Twig,
                         failureMessage: /* @lang Twig */ <<<Twig
-                            Like a whirlwind, you sweep through the inn, and grab for {{ patron.female }}. She turns 
-                            and slaps your face! <<What sort of girl do you think I am, anyhow?>> she demands!
+                            Like a whirlwind, you sweep through the inn, and grab for <l:highlight>{{ patron.female }}</l:highlight>. She turns 
+                            and slaps your face! <l:quote>What sort of girl do you think I am, anyhow?</l:quote> she demands!
                             Twig,
                         addCharmIfSuccessful: true,
                         removeCharmIfFailure: true,

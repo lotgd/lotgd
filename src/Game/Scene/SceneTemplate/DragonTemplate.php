@@ -166,7 +166,7 @@ class DragonTemplate implements SceneTemplateInterface
     public function onFightWon(SimpleStageParameterEvent $event, BattleState $battleState): void
     {
         $description = <<<TEXT
-            With a mighty final blow, {{ badGuy.name }} lets out a tremendous bellow and falls at your feet, dead at last.
+            With a mighty final blow, <l:highlight>{{ badGuy.name }}</l:highlight> lets out a tremendous bellow and falls at your feet, dead at last.
             TEXT;
 
         $this->logger->debug("{$event->character->id}: Victory over the Dragon.");

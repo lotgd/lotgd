@@ -74,36 +74,36 @@ class DragonTemplateType extends AbstractType implements TypeProvidesDefaultData
             "dragonName" => "The Green Dragon",
             "dragonWeapon" => "Great Flaming Maw",
             "text" => [
-                "fightIntro" => <<<TXT
+                "fightIntro" => <<<HTML
                     Fighting down every urge to flee, you cautiously enter the cave entrance, intent on catching 
                     the great Green Dragon sleeping, so that you might slay it with a minimum of pain. Sadly, this 
                     is not to be the case, for as you round a corner within the cave you discover the great beast 
                     sitting on its haunches on a huge pile of gold, picking its teeth with a rib.
-                    TXT,
-                "epilogue" => <<<TXT
+                    HTML,
+                "epilogue" => <<<HTML
                     Before you, the great dragon lies immobile, its heavy breathing like acid to your lungs. You are 
                     covered, head to toe, with the foul creature's thick black blood. The great beast begins to move 
                     its mouth.  You spring back, angry at yourself for having been fooled by its ploy of death, 
                     and watch for its huge tail to come sweeping your way. But it does not. Instead the dragon begins to speak.
                     
-                    <<Why have you come here mortal? What have I done to you?>> it says with obvious effort. <<Always 
+                    <l:voice>Why have you come here mortal? What have I done to you?</l:voice> it says with obvious effort. <l:voice>Always 
                     my kind are sought out to be destroyed. Why? Because of stories from distant lands that tell of 
                     dragons preying on the weak? I tell you that these stories come only from misunderstanding of us, 
-                    and not because we devour your children.>> The beast pauses, breathing heavily before continuing, 
-                    <<I will tell you a secret. Behind me now are my eggs. They will hatch, and the young will battle 
+                    and not because we devour your children.</l:voice> The beast pauses, breathing heavily before continuing, 
+                    <l:voice>I will tell you a secret. Behind me now are my eggs. They will hatch, and the young will battle 
                     each other. Only one will survive, but she will be the strongest. She will quickly grow, and be 
-                    as powerful as me.>> Breath comes shorter and shallower for the great beast.
+                    as powerful as me.</l:voice> Breath comes shorter and shallower for the great beast.
 
-                    <<Why do you tell me this? Don't you know that I will destroy your eggs?>> you ask. 
+                    <l:voice player>Why do you tell me this? Don't you know that I will destroy your eggs?</l:voice> you ask. 
 
-                    <<No, you will not, for I know of one more secret that you do not.>>
+                    <l:voice>No, you will not, for I know of one more secret that you do not.</l:voice>
 
-                    <<Pray tell oh mighty beast!>>
+                    <l:voice player>Pray tell oh mighty beast!</l:voice>
 
-                    The great beast pauses, gathering the last of its energy. <<Your kind cannot tolerate the blood 
+                    The great beast pauses, gathering the last of its energy. <l:voice>Your kind cannot tolerate the blood 
                     of my kind. Even if you survive, you will be a feeble creature, barely able to hold a weapon, 
                     your mind blank of all that you have learned. No, you are no threat to my children, for you are 
-                    already dead!>>
+                    already dead!</l:voice>
                     
                     Realizing that already the edges of your vision are a little dim, you flee from the cave, bound 
                     to reach the healer's hut before it is too late. Somewhere along the way you lose your weapon, 
@@ -118,7 +118,7 @@ class DragonTemplateType extends AbstractType implements TypeProvidesDefaultData
                     You wake up in the midst of some trees.  Nearby you hear the sounds of a village. Dimly you remember 
                     that you are a new warrior, and something of a dangerous Green Dragon that is plaguing the area. 
                     You decide you would like to earn a name for yourself by perhaps some day confronting this vile creature.
-                    TXT,
+                    HTML,
             ]
         ];
     }

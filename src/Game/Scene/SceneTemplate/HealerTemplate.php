@@ -6,6 +6,7 @@ namespace LotGD2\Game\Scene\SceneTemplate;
 use LotGD2\Attribute\TemplateType;
 use LotGD2\Entity\Action;
 use LotGD2\Entity\ActionGroup;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Mapped\Character;
 use LotGD2\Entity\Paragraph;
 use LotGD2\Form\Scene\SceneTemplate\HealerTemplateType;
@@ -24,6 +25,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
  *          onEntryAndDamaged: string,
  *          onEntryAndOverhealed: string,
  *          onHealEnoughGold: string,
+ *          onHealAlert: string,
  *          onHealNotEnoughGold: string,
  *      },
  *      actionGroupPotionTitle: string,
@@ -129,11 +131,20 @@ class HealerTemplate implements SceneTemplateInterface
             $this->stage->paragraphs = [
                 new Paragraph(
                     id: "lotgd2.paragraph.healerTemplate.onHealEnoughGold",
-                    text: $this->scene->templateConfig["text"]["onHealEnoughGold"],
+                    text: $this->scene->templateConfig["text"]["onHealEnoughGold"] ?? "",
                     context: [
                         "price" => $price,
                         "amount" => $amount,
                     ],
+                ),
+                new AlertParagraph(
+                    id: "lotgd2.paragraph.healerTemplate.onHealAlert",
+                    text: $this->scene->templateConfig["text"]["onHealAlert"] ?? "",
+                    context: [
+                        "price" => $price,
+                        "amount" => $amount,
+                    ],
+                    color: 'light-red',
                 )
             ];
 
@@ -143,7 +154,7 @@ class HealerTemplate implements SceneTemplateInterface
             $this->stage->paragraphs = [
                 new Paragraph(
                     id: "lotgd2.paragraph.healerTemplate.onHealNotEnoughGold",
-                    text: $this->scene->templateConfig["text"]["onHealNotEnoughGold"],
+                    text: $this->scene->templateConfig["text"]["onHealNotEnoughGold"] ?? "",
                     context: [
                         "price" => $price,
                     ],
@@ -166,7 +177,7 @@ class HealerTemplate implements SceneTemplateInterface
         $healthHandler = $this->handlerRegistry->get(HealthHandler::class);
         $actionGroup = new ActionGroup(
             id: self::ActionGroupPotions,
-            title: $this->scene->templateConfig["actionGroupPotionTitle"],
+            title: $this->scene->templateConfig["actionGroupPotionTitle"] ?? "",
         );
 
         $healthDelta = $healthHandler->getMaxHealth($this->character) - $healthHandler->getHealth($this->character);
@@ -174,7 +185,7 @@ class HealerTemplate implements SceneTemplateInterface
 
         $actionGroup->addAction(new Action(
             scene: $this->scene,
-            title: $this->scene->templateConfig["actionCompleteHealingTitle"],
+            title: $this->scene->templateConfig["actionCompleteHealingTitle"] ?? "",
             parameters: ["op" => "heal", "amount" => $healthDelta, "price" => $price],
             reference: self::ActionCompleteHealing,
         ));

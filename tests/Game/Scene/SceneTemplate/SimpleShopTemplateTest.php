@@ -13,6 +13,7 @@ use LotGD2\Entity\Mapped\Stage;
 use LotGD2\Entity\Paragraph;
 use LotGD2\Form\Scene\SceneTemplate\SimpleShopTemplateType;
 use LotGD2\Game\Handler\EquipmentHandler;
+use LotGD2\Game\Handler\HandlerRegistry;
 use LotGD2\Game\Handler\WealthHandler;
 use LotGD2\Game\Random\DiceBag;
 use LotGD2\Game\Scene\SceneAttachment\SimpleShopAttachment;
@@ -125,26 +126,36 @@ class SimpleShopTemplateTest extends TestCase
         ?Action               $action = null,
         ?Character            $character = null,
     ): SimpleShopTemplate {
+        $handlerRegistry = $this->createStub(HandlerRegistry::class);
+        $handlerRegistry->method("get")->willReturnMap(
+            [
+                [WealthHandler::class, $gold ?? $this->createStub(WealthHandler::class)],
+                [EquipmentHandler::class, $equipment ?? $this->createStub(EquipmentHandler::class)],
+            ],
+        );
+
+        $attachmentRepository ??= $this->createStub(AttachmentRepository::class);
+        $logger ??= $this->createStub(LoggerInterface::class);
+        $actionService ??= $this->createStub(ActionService::class);
+
         if (count($mockedMethods) > 0) {
             $simpleShopTemplate = $this->getMockBuilder(SimpleShopTemplate::class)
                 ->onlyMethods($mockedMethods)
                 ->setConstructorArgs([
-                    $attachmentRepository ?? $this->createStub(AttachmentRepository::class),
-                    $logger ?? $this->createStub(LoggerInterface::class),
-                    $actionService ?? $this->createStub(ActionService::class),
-                    $equipment ?? $this->createStub(EquipmentHandler::class),
-                    $gold ?? $this->createStub(WealthHandler::class),
+                    $attachmentRepository,
+                    $logger,
+                    $actionService,
+                    $handlerRegistry,
                 ])
                 ->getMock();
         } else {
             $simpleShopTemplate = $this->getStubBuilder(SimpleShopTemplate::class)
                 ->onlyMethods($mockedMethods)
                 ->setConstructorArgs([
-                    $attachmentRepository ?? $this->createStub(AttachmentRepository::class),
-                    $logger ?? $this->createStub(LoggerInterface::class),
-                    $actionService ?? $this->createStub(ActionService::class),
-                    $equipment ?? $this->createStub(EquipmentHandler::class),
-                    $gold ?? $this->createStub(WealthHandler::class),
+                    $attachmentRepository,
+                    $logger,
+                    $actionService,
+                    $handlerRegistry,
                 ])
                 ->getStub();
         }
@@ -310,8 +321,8 @@ class SimpleShopTemplateTest extends TestCase
 
         $attachmentRepository = $this->createMock(AttachmentRepository::class);
         $attachmentRepository->expects($this->once())
-            ->method("__call")
-            ->with("findOneByAttachmentClass", [SimpleShopAttachment::class])
+            ->method("getOneByAttachmentClass")
+            ->with(SimpleShopAttachment::class)
             ->willReturn($attachment);
 
         $logger = $this->createMock(LoggerInterface::class);
@@ -390,8 +401,8 @@ class SimpleShopTemplateTest extends TestCase
 
         $attachmentRepository = $this->createMock(AttachmentRepository::class);
         $attachmentRepository->expects($this->once())
-            ->method("__call")
-            ->with("findOneByAttachmentClass", [SimpleShopAttachment::class])
+            ->method("getOneByAttachmentClass")
+            ->with(SimpleShopAttachment::class)
             ->willReturn($attachment);
 
         $logger = $this->createMock(LoggerInterface::class);
@@ -400,7 +411,7 @@ class SimpleShopTemplateTest extends TestCase
             ->willReturnCallback(function (string $message) {
                 return match ($message) {
                     "Called SimpleShopTemplate::peruseAction",
-                    "Add SimpleShopAttachment (id=77)" => true,
+                    "Add SimpleShopAttachment to Scene (id=77)" => true,
                     default => false,
                 };
             });
