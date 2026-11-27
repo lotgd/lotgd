@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace LotGD2\Game\Handler;
 
 use LotGD2\Attribute\PropertyHandler;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Character\LootPosition;
 use LotGD2\Entity\Mapped\Character;
 use LotGD2\Entity\Paragraph;
@@ -132,14 +133,15 @@ readonly class WealthHandler
         if ($goldReward > 0) {
             $this->addGold($event->character, $goldReward);
 
-            $event->stage?->addParagraph(new Paragraph(
+            $event->stage?->addParagraph(new AlertParagraph(
                 self::GoldLootClaimParagraph,
-                text: <<<TXT
-                    You earn {{ gold }} gold.
-                    TXT,
+                text: <<<HTML
+                    You earn <l:highlight>{{ gold }} gold<</l:highlight>.
+                    HTML,
                 context: [
                     "gold" => $goldReward,
-                ]
+                ],
+                color: "light-yellow",
             ));
         } else {
             $this->logger->debug("GoldLoot's reward was calculated to 0");

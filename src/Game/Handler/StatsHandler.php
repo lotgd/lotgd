@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace LotGD2\Game\Handler;
 
 use LotGD2\Attribute\PropertyHandler;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Character\LootPosition;
 use LotGD2\Entity\Mapped\Character;
-use LotGD2\Entity\Paragraph;
 use LotGD2\Event\CharacterChangeEvent;
 use LotGD2\Event\LootBagEvent;
 use LotGD2\Game\Scene\SceneTemplate\DragonTemplate;
@@ -202,21 +202,22 @@ readonly class StatsHandler
 
         $this->addExperience($event->character, $totalExperience);
 
-        $event->stage?->addParagraph(new Paragraph(
+        $event->stage?->addParagraph(new AlertParagraph(
             self::ExperienceLootClaimParagraph,
-            text: <<<TXT
+            text: /* @lang twig */ <<<HTML
                 {% if bonusExperience < 0 %}
-                    Due to how easy this fight was, you earn {{ bonusExperience|abs }} less experience points. In total, you earn {{ experience }} experience points!
+                    Due to how easy this fight was, you earn <l:highlight>{{ bonusExperience|abs }}</l:highlight> less experience points. In total, you earn <l:highlight>{{ experience }} experience points</l:highlight>!
                 {% elseif bonusExperience > 0 %}
-                    Due to how difficult this fight was, you earn additional {{ bonusExperience }} experience points. In total, you earn {{ experience }} experience points!
+                    Due to how difficult this fight was, you earn additional <l:highlight>{{ bonusExperience }}</l:highlight> experience points. In total, you earn <l:highlight>{{ experience }} experience points</l:highlight>!
                 {% else %}
-                    You earn {{ experience }} experience points!
+                    You earn <l:highlight>{{ experience }} experience points</l:highlight>!
                 {% endif %}
-                TXT,
+                HTML,
             context: [
                 "bonusExperience" => $experienceBonus,
                 "experience" => $totalExperience,
-            ]
+            ],
+            color: "light-cyan",
         ));
     }
 }
