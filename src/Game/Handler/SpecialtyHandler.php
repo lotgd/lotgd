@@ -239,7 +239,7 @@ class SpecialtyHandler implements DiceBagAwareInterface
                 $event->stage->addParagraph(new AlertParagraph(
                     "lotgd2.paragraph.StandardRace.onNewDay",
                     text: <<<TXT
-                    For being interested in {{ specialty }}, you receive {{ extraUsesOnMain }} extra use for today.
+                    For being interested in <l:highlight>{{ specialty }}</l:highlight>, you receive <l:highlight>{{ extraUsesOnMain }} extra use</l:highlight> for today.
                     TXT,
                     context: [
                         "specialty" => $specialty->name,

@@ -78,7 +78,7 @@ class SceneConnectionType extends AbstractType
         ;
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefault("data_class", SceneConnection::class);
         $resolver->define("source_action_groups")->allowedTypes(SceneActionGroup::class . "[]", "array", Collection::class)->default([]);
