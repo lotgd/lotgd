@@ -94,7 +94,7 @@ class SpecialtyFixtures extends Fixture
                 configuration: [
                 ],
                 properties: [
-                    "color" => "light-dark",
+                    "color" => "light-red",
                 ]
             ),
             new Specialty(
