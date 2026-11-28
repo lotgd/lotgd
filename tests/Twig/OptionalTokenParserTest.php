@@ -3,14 +3,17 @@ declare(strict_types=1);
 
 namespace LotGD2\Tests\Twig;
 
+use LotGD2\Twig\OptionalNode;
 use LotGD2\Twig\OptionalTokenParser;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 use Twig\TwigFunction;
 
 #[CoversClass(OptionalTokenParser::class)]
+#[CoversClass(OptionalNode::class)]
 class OptionalTokenParserTest extends TestCase
 {
     private function render(string $template): string
