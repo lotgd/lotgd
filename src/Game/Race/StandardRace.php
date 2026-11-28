@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace LotGD2\Game\Race;
 
 use LotGD2\Attribute\TemplateType;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Character\LootBag;
 use LotGD2\Entity\Mapped\Character;
 use LotGD2\Entity\Mapped\Race;
@@ -111,12 +112,12 @@ class StandardRace implements RaceInterface
 
             $this->health->addTurns($character, $value);
             $this->logger->debug("Character $character->id: Increase turns by $value for race {$race->name}.", $loggerContext);
-            $event->stage->addParagraph(new Paragraph(
+            $event->stage->addParagraph(new AlertParagraph(
                 "lotgd2.paragraph.StandardRace.onNewDay",
-                text: <<<TXT
-                    Because of your race, everything is easier for you.
-                    You get {{ value }} extra {% if value == 1 %}turn{%else%}turns{%endif%}
-                    TXT,
+                text: /* @lang Twig */ <<<Twig
+                        Because of your race, everything is {{ value < 0 ? 'harder' : 'easier' }} for you.
+                    You get <l:highlight>{{ value }} extra {% if value == 1 %}turn{%else%}turns{%endif%}</l:highlight>
+                    Twig,
                 context: ["value" => $value],
             ));
         }
