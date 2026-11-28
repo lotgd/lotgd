@@ -29,7 +29,18 @@ class Paragraph
             return "";
         }
 
-        $colors = $this->scene->getProperty("colors");
+        $scene_colors = $this->scene->getProperty("colors") ?? [];
+        if (!is_array($scene_colors)) {
+            $scene_colors = [];
+        }
+
+        $colors = [
+            "stage" => null,
+            "voice" => null,
+            "highlight" => null,
+            "player" => null,
+            ... $scene_colors,
+        ];
 
         $classes = [];
 
