@@ -62,10 +62,16 @@
 
         @apply bg-form-bg;
         @apply text-form-text;
+
+        &[disabled] {
+            @apply border-0;
+            @apply text-gray-400;
+            @apply bg-inherit;
+        }
     }
 
     textarea {
-        @apply font-mono;
+        @apply font-mono text-sm;
         @apply min-h-[5lh];
     }
 
