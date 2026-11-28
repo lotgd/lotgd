@@ -99,7 +99,7 @@ class SceneFixtures extends Fixture
                     You duck into the small smoke-filled grass hut. he pungent aroma makes you cough, attracting the attention of a 
                     grizzled old person that does a remarkable job of reminding you of a rock, which probably explains why you didn't 
                     notice them until now. Couldn't be your failure as a warrior. Nope, definitely not.
-                TXT,
+                    TXT,
                 templateClass: HealerTemplate::class,
                 templateConfig: new HealerTemplateType()->getDefaultData(),
                 properties: [
