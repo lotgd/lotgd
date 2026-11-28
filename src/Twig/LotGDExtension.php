@@ -20,7 +20,6 @@ class LotGDExtension extends AbstractExtension
     ) {
     }
 
-
     public function getFilters(): array
     {
         return [
@@ -61,10 +60,17 @@ class LotGDExtension extends AbstractExtension
         ];
     }
 
-    public function getTests()
+    public function getTests(): array
     {
         return [
             new TwigTest("instanceof", fn(object $object, string $className) => is_a($object, $className)),
+        ];
+    }
+
+    public function getTokenParsers(): array
+    {
+        return [
+            new OptionalTokenParser(),
         ];
     }
 }

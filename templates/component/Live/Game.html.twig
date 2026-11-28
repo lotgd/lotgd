@@ -49,14 +49,14 @@
                         </twig:Debug>
                     {% endif %}
 
-                    {% try %}
+                    {% optional %}
                     {{ component(attachment.attachment.attachmentClass, {
                         "id": randomId(),
                         "character": character,
                         "stage": stage,
                         "config": attachment.config,
                     }|merge(attachment.data)) }}
-                    {% catch %}
+                    {% else %}
                         {% if is_granted("ROLE_DEBUG") %}
                             <twig:Debug title="Attachment" name="{{ attachment.attachment.name }}">
                                 This attachment is faulty: {{ e.message }}
@@ -66,7 +66,7 @@
                                 {% endif %}
                             </twig:Debug>
                         {% endif %}
-                    {% endcatch %}
+                    {% endoptional %}
 
                 {% endfor %}
             </main>
