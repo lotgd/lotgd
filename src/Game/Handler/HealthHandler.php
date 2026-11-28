@@ -181,16 +181,16 @@ readonly class HealthHandler
 
         $event->stage->addParagraph(new Paragraph(
             id: "lotgd.paragraph.Health.newDay.age",
-            text: "You open your eyes to discover that a new day has been bestowed upon you. It is day number {{ age }}.",
+            text: "You open your eyes to discover that a new day has been bestowed upon you. It is day number <l:highlight>{{ age }}</l:highlight>.",
             context: ["age" => $this->getAge($event->character)]
         ));
 
         // Reset turns
         $this->setTurns(character: $event->character);
 
-        $event->stage->addParagraph(new Paragraph(
+        $event->stage->addParagraph(new AlertParagraph(
             id: "lotgd.paragraph.Health.newDay.turns",
-            text: "Turns for today set to {{ turns }}.",
+            text: "Today, you have <l:highlight>{{ turns }} turns</l:highlight> available.",
             context: ["turns" => $this->getTurns($event->character)]
         ));
 
@@ -198,20 +198,22 @@ readonly class HealthHandler
         if ($this->isAlive($event->character) === false) {
             $this->addResurrection($event->character);
 
-            $event->stage->addParagraph(new Paragraph(
+            $event->stage->addParagraph(new AlertParagraph(
                 id: "lotgd.paragraph.Health.newDay.resurrection",
-                text: "You are resurrected! This is resurrection number {{ resurrections }}",
-                context: ["resurrections" => $this->getResurrections($event->character)]
+                text: "You are resurrected! This is resurrection number <l:highlight>{{ resurrections }}</l:highlight>",
+                context: ["resurrections" => $this->getResurrections($event->character)],
+                color: "light-yellow",
             ));
         }
 
         // Restore health completely
         $this->heal(character: $event->character);
 
-        $event->stage->addParagraph(new Paragraph(
+        $event->stage->addParagraph(new AlertParagraph(
             id: "lotgd.paragraph.Health.newDay.heal",
             text: "Your health was restored to {{ maxHealth }}.",
-            context: ["maxHealth" => $this->getMaxHealth($event->character)]
+            context: ["maxHealth" => $this->getMaxHealth($event->character)],
+            color: "dark-green",
         ));
     }
 

@@ -783,7 +783,7 @@ class InnTemplate implements SceneTemplateInterface
         );
     }
 
-    #[AsEventListener(event: NewDay::OnNewDayAfter, priority: -10)]
+    #[AsEventListener(event: NewDay::OnNewDayAfter, priority: 10)]
     public function onNewDayEvent(StageChangeEvent $event): void
     {
         if ($this->getDrunkenness($event->character) > 66) {

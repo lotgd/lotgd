@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace LotGD2\Tests\Game\Handler;
 
 use LotGD2\Entity\Action;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Battle\Buff;
 use LotGD2\Entity\Battle\BuffList;
 use LotGD2\Entity\Battle\FighterInterface;
@@ -24,16 +25,17 @@ use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
 #[CoversClass(BuffHandler::class)]
+#[UsesClass(Action::class)]
+#[UsesClass(AlertParagraph::class)]
 #[UsesClass(Buff::class)]
 #[UsesClass(BuffList::class)]
 #[UsesClass(Character::class)]
-#[UsesClass(ProtoBuff::class)]
-#[UsesClass(Paragraph::class)]
-#[UsesClass(StageChangeEvent::class)]
-#[UsesClass(Stage::class)]
-#[UsesClass(Action::class)]
-#[UsesClass(Scene::class)]
 #[UsesClass(DiceBag::class)]
+#[UsesClass(Paragraph::class)]
+#[UsesClass(ProtoBuff::class)]
+#[UsesClass(Scene::class)]
+#[UsesClass(Stage::class)]
+#[UsesClass(StageChangeEvent::class)]
 class BuffHandlerTest extends TestCase
 {
     private function createCharacter(

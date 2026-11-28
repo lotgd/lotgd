@@ -18,7 +18,6 @@ use LotGD2\Event\CharacterChangeEvent;
 use LotGD2\Event\StageChangeEvent;
 use LotGD2\Game\Battle\Battle;
 use LotGD2\Game\GameTime\NewDay;
-use LotGD2\Game\Race\RaceInterface;
 use LotGD2\Game\Random\DiceBagAwareInterface;
 use LotGD2\Game\Random\DiceBagAwareTrait;
 use LotGD2\Game\Scene\SceneTemplate\DragonTemplate;
@@ -237,7 +236,7 @@ class SpecialtyHandler implements DiceBagAwareInterface
             ]);
 
             if ($isMainSpecialty) {
-                $event->stage->addParagraph(new Paragraph(
+                $event->stage->addParagraph(new AlertParagraph(
                     "lotgd2.paragraph.StandardRace.onNewDay",
                     text: <<<TXT
                     For being interested in {{ specialty }}, you receive {{ extraUsesOnMain }} extra use for today.
@@ -246,6 +245,7 @@ class SpecialtyHandler implements DiceBagAwareInterface
                         "specialty" => $specialty->name,
                         "extraUsesOnMain" => $extraUsesOnMain,
                     ],
+                    color: $specialty->getProperty("color") ?? "light-cyan",
                 ));
             }
 

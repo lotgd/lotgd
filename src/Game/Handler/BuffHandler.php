@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace LotGD2\Game\Handler;
 
 use LotGD2\Attribute\PropertyHandler;
+use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Battle\Buff;
 use LotGD2\Entity\Battle\BuffList;
 use LotGD2\Entity\Battle\FighterInterface;
@@ -160,7 +161,7 @@ class BuffHandler
                 continue;
             }
 
-            $event->stage->addParagraph(new Paragraph(
+            $event->stage->addParagraph(new AlertParagraph(
                 id: "lotgd2.paragraph.BuffHandler.OnNewDay.{$i}",
                 text: $buff->newDayMessage,
             ));
