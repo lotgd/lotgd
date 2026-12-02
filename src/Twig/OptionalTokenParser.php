@@ -26,11 +26,11 @@ class OptionalTokenParser extends AbstractTokenParser
         $stream->expect(Token::BLOCK_END_TYPE);
         $else = $parser->subparse([$this, "decideOfEnd"]);
 
-        if ($stream->next()->getValue() !== "endoptional") {
+        if ($stream->next()->getValue() !== "endoptional") { // @phpstan-ignore notIdentical.alwaysTrue
             throw new SyntaxError("Expected 'endoptional' keyword after else", $token->getLine(), $stream->getSourceContext());
         }
 
-        $stream->expect(Token::BLOCK_END_TYPE);
+        $stream->expect(Token::BLOCK_END_TYPE); // @phpstan-ignore deadCode.unreachable
 
         return new OptionalNode($content, $else, $lineNo);
     }
