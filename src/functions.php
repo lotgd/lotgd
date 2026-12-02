@@ -18,3 +18,20 @@ if (!function_exists("LotGD2\array_filter_class")) {
         return array_filter($array, fn (mixed $value) => is_a($value, $className, allow_string: $allowString));
     }
 }
+
+if (!function_exists("LotGD2\cumSum")) {
+    /**
+     * Returns the cumulative sum of an array.
+     * @param list<int|float> $array
+     * @return list<int|float>
+     * @example assert(cumSum([1, 2, 3]) === [1, 3, 6])
+     */
+    function cumSum(array $array): array
+    {
+        $sum = 0;
+        return array_map(static function (int|float $value) use (&$sum): int|float {
+            $sum += $value;
+            return $sum;
+        }, $array);
+    }
+}
