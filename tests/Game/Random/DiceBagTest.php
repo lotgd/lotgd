@@ -4,15 +4,21 @@ declare(strict_types=1);
 namespace LotGD2\Tests\Game\Random;
 
 use LotGD2\Entity\DataObject\Chance;
+use LotGD2\Entity\DataObject\Possibilities;
 use LotGD2\Game\Random\DiceBag;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversFunction;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\MockObject\Runtime\PropertyHook;
 use PHPUnit\Framework\TestCase;
+use Random\Engine;
+use Random\Randomizer;
 use ValueError;
 
 #[CoversClass(DiceBag::class)]
+#[CoversClass(Possibilities::class)]
+#[CoversFunction('LotGD2\cumSum')]
 class DiceBagTest extends TestCase
 {
     public function testIfSeedIsReturned(): void
@@ -174,4 +180,41 @@ class DiceBagTest extends TestCase
         // This is expected given the random seed
         $this->assertSame($expectedResult, $picks);
     }
+
+    #[TestWith([3, [10, 20], 100, 100, [False, False, True]])]
+    #[TestWith([3, [10, 20], 100, 31, [False, False, True]])]
+    #[TestWith([3, [10, 20], 100, 30, [False, True, False]])]
+    #[TestWith([3, [10, 20], 100, 11, [False, True, False]])]
+    #[TestWith([3, [10, 20], 100, 10, [True, False, False]])]
+    #[TestWith([3, [10, 20], 100, 1, [True, False, False]])]
+    #[TestWith([3, [100, 0], 100, 100, [True, False, False]])]
+    #[TestWith([3, [100, 0], 1, 100, [True, False, False]])]
+    public function testChanceDistributionMethod(
+        int   $outcomes,
+        array $weights,
+        int   $totalWeights,
+        int   $pickedNumber,
+        array $expectedResult,
+    ): void
+    {
+        $engine = $this->createMock(Engine::class);
+        $engine
+            ->expects($this->once())
+            ->method('generate')
+            ->willReturn(pack('P', $pickedNumber - 1))
+        ;
+
+        $diceBag = new DiceBag($pickedNumber, $engine);
+
+        $distribution = new Possibilities($outcomes, $weights, $totalWeights);
+
+        $result = $diceBag->evaluatePossibilities($distribution);
+
+        $this->assertIsArray($result);
+        $this->assertCount($outcomes, $result);
+        $this->assertContains(True, $result);
+        $this->assertEquals($expectedResult, $result);
+    }
+
+
 }

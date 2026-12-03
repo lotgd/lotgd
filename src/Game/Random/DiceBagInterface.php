@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace LotGD2\Game\Random;
 
 use LotGD2\Entity\DataObject\Chance;
+use LotGD2\Entity\DataObject\Possibilities;
 
 interface DiceBagInterface
 {
@@ -47,4 +48,12 @@ interface DiceBagInterface
      * @return list<T>
      */
     public function pick(array $array, int $picks = 1): array;
+
+    /**
+     * Evaluates a Possibilities object and returns an array of possible outcomes.
+     * Returns a list of booleans, with a single one being True and all others being False.
+     * @param Possibilities $distribution
+     * @return list<bool>
+     */
+    public function evaluatePossibilities(Possibilities $distribution): array;
 }

@@ -19,7 +19,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 class Possibilities
 {
     /**
-     * @var null|int<2, ...>
+     * @var null|int<2, max>
      */
     #[Assert\NotBlank]
     #[Assert\Range(min: 2)]
@@ -29,7 +29,7 @@ class Possibilities
     }
 
     /**
-     * @var list<int<0, ...>>
+     * @var null|list<int<0, max>>
      */
     #[Assert\NotBlank]
     #[Assert\All([new Assert\NotBlank(), new Assert\Type('integer'), new Assert\Range(min: 0)])]
@@ -38,6 +38,9 @@ class Possibilities
         set => $value;
     }
 
+    /**
+     * @var null|list<int<0, max>>
+     */
     public null|array $allWeights {
         get {
             if ($this->weights === null) {
@@ -49,7 +52,7 @@ class Possibilities
             }
 
             if (count($this->weights) === $this->outcomes - 1) {
-                return [... $this->weights, $this->totalWeights - array_sum($this->weights)];
+                return [... $this->weights, max(0, $this->totalWeights - array_sum($this->weights))];
             }
 
             throw new \InvalidArgumentException("Too few weights. Expected {$this->outcomes} or one less.");
@@ -63,6 +66,11 @@ class Possibilities
         set => $value;
     }
 
+    /**
+     * @param int<2, max> $outcomes
+     * @param list<int<0, max>>|null $weights
+     * @param int<0, max>|null $totalWeights
+     */
     public function __construct(
         int $outcomes,
         null|array $weights = null,
@@ -75,7 +83,7 @@ class Possibilities
     }
 
     /**
-     * @param list<int<0, ...>> $weights
+     * @param list<int<0, max>> $weights
      * @return void
      */
     public function setWeights(array $weights): void

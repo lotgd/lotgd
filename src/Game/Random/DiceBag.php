@@ -4,10 +4,12 @@ declare(strict_types=1);
 namespace LotGD2\Game\Random;
 
 use LotGD2\Entity\DataObject\Chance;
+use LotGD2\Entity\DataObject\Possibilities;
 use Random\Engine;
 use Random\Engine\Mt19937;
 use Random\Randomizer;
 use ValueError;
+use function LotGD2\cumSum;
 
 readonly class DiceBag implements DiceBagInterface
 {
@@ -16,8 +18,9 @@ readonly class DiceBag implements DiceBagInterface
 
     public function __construct(
         private ?int $seed = null,
+        ?Engine $engine = null,
     ) {
-        $this->engine = new Mt19937($seed);
+        $this->engine = $engine ?? new Mt19937($seed);
         $this->randomizer = new Randomizer($this->engine);
     }
 
@@ -135,6 +138,35 @@ readonly class DiceBag implements DiceBagInterface
             return true;
         } else {
             return false;
+        }
+    }
+
+    /**
+     * @param Possibilities $distribution
+     * @return list<bool>
+     */
+    public function evaluatePossibilities(Possibilities $distribution): array
+    {
+        $minNumber = 1;
+        $maxNumber = $distribution->totalWeights;
+
+        $throw = $this->randomizer->getInt($minNumber, $maxNumber);
+        $numeratorCumSum = cumSum($distribution->allWeights ?? []);
+        $shiftedCumSum = array_slice([0, ...$numeratorCumSum], 0, -1);
+
+        $result =  array_map(
+            fn($upper, $lower) => $throw <= $upper && $throw > $lower,
+            $numeratorCumSum, $shiftedCumSum
+        );
+
+        if (array_all($result, fn($result) => !$result)) {
+            // We force the last element to be true in case there is a misconfiguration somewhere.
+            return [
+                ... array_slice($result, 0, count($result) - 1),
+                True,
+            ];
+        } else {
+            return $result;
         }
     }
 
