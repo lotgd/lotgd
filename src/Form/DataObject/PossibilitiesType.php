@@ -8,6 +8,7 @@ use LotGD2\Form\DataMapper\PossibilitiesDataMapper;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\DataMapperInterface;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -26,14 +27,14 @@ class PossibilitiesType extends AbstractType
     {
         // Add fields for the weight for each of the outcomes, except for the last one.
         for ($i = 0; $i < $options['outcomes'] - 1; $i++) {
-            $builder->add('weights_'.$i, IntegerType::class, [
+            $builder->add('weights_'.$i, NumberType::class, [
                 'label' => $options['labels'][$i] ?? 'Occurs in '.($i + 1) .' cases',
                 'constraints' => [new NotBlank(), new Range(min: 0)],
             ]);
         }
 
         // Add field for the total number of weights.
-        $builder->add('totalWeights', IntegerType::class, [
+        $builder->add('totalWeights', NumberType::class, [
             'label' => 'Total number of cases',
             'constraints' => [new NotBlank(), new Range(min: 1)],
         ]);

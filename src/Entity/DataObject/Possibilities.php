@@ -29,17 +29,17 @@ class Possibilities
     }
 
     /**
-     * @var null|list<int<0, max>>
+     * @var null|list<int<0, max>|float>
      */
     #[Assert\NotBlank]
-    #[Assert\All([new Assert\NotBlank(), new Assert\Type('integer'), new Assert\Range(min: 0)])]
+    #[Assert\All([new Assert\NotBlank(), new Assert\Type('numeric'), new Assert\Range(min: 0)])]
     private(set) null|array $weights = null {
         get => $this->weights;
         set => $value;
     }
 
     /**
-     * @var null|list<int<0, max>>
+     * @var null|list<int<0, max>|float>
      */
     public null|array $allWeights {
         get {
@@ -61,20 +61,20 @@ class Possibilities
 
     #[Assert\NotBlank]
     #[Assert\Range(min: 1)]
-    public null|int $totalWeights = 100 {
+    public null|int|float $totalWeights = 100 {
         get => $this->totalWeights;
         set => $value;
     }
 
     /**
      * @param int<2, max> $outcomes
-     * @param list<int<0, max>>|null $weights
-     * @param int<0, max>|null $totalWeights
+     * @param list<int<0, max>|float>|null $weights
+     * @param int<0, max>|float|null $totalWeights
      */
     public function __construct(
         int $outcomes,
         null|array $weights = null,
-        null|int $totalWeights = null
+        null|int|float $totalWeights = null
     ) {
         $this->outcomes = $outcomes;
         $this->totalWeights = $totalWeights;
@@ -83,7 +83,7 @@ class Possibilities
     }
 
     /**
-     * @param list<int<0, max>> $weights
+     * @param list<int<0, max>|float> $weights
      * @return void
      */
     public function setWeights(array $weights): void

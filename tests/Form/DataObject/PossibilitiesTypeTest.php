@@ -68,7 +68,9 @@ class PossibilitiesTypeTest extends TypeTestCase
     #[TestWith([null, 20, 100, false])]
     #[TestWith([10, 20, null, false])]
     #[TestWith([10, 20, 0, false])]
-    public function testSubmission(?int $first, ?int $second, ?int $denominator, bool $valid): void
+    #[TestWith([10.5, 20.25, 100, true])]
+    #[TestWith([80.5, 30.5, 100, false])]
+    public function testSubmission(int|float|null $first, int|float|null $second, int|float|null $denominator, bool $valid): void
     {
         $form = $this->factory->create(PossibilitiesType::class, null, ['outcomes' => 3]);
         $form->submit(['weights_0' => $first, 'weights_1' => $second, 'totalWeights' => $denominator]);
@@ -77,8 +79,8 @@ class PossibilitiesTypeTest extends TypeTestCase
         $this->assertSame(3, $form->getData()->outcomes);
 
         if ($valid) {
-            $this->assertSame([$first, $second], $form->getData()->weights);
-            $this->assertSame([$first, $second, $denominator - $first - $second], $form->getData()->allWeights);
+            $this->assertEquals([$first, $second], $form->getData()->weights);
+            $this->assertEquals([$first, $second, $denominator - $first - $second], $form->getData()->allWeights);
         }
     }
 
@@ -106,7 +108,7 @@ class PossibilitiesTypeTest extends TypeTestCase
 
         $this->assertTrue($form->isValid());
         $this->assertSame($data, $form->getData());
-        $this->assertSame([25, 35, 60], $data->allWeights);
+        $this->assertEquals([25, 35, 60], $data->allWeights);
     }
 
     public function testInvalidOption(): void

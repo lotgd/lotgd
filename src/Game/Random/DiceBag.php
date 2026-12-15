@@ -150,7 +150,7 @@ readonly class DiceBag implements DiceBagInterface
         $minNumber = 1;
         $maxNumber = $distribution->totalWeights;
 
-        $throw = $this->randomizer->getInt($minNumber, $maxNumber);
+        $throw = $this->randomizer->getFloat($minNumber, $maxNumber);
         $numeratorCumSum = cumSum($distribution->allWeights ?? []);
         $shiftedCumSum = array_slice([0, ...$numeratorCumSum], 0, -1);
 

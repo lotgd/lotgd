@@ -37,9 +37,9 @@ class ValidPossibilitiesValidator extends ConstraintValidator
             return;
         }
 
-        if ($value->totalWeights !== null and array_all($weights, fn($number) => is_int($number))
-            and (array_sum($weights) > $value->totalWeights
-                or ($count === $value->outcomes and array_sum($weights) !== $value->totalWeights))) {
+        if ($value->totalWeights !== null and array_all($weights, fn($number) => is_numeric($number))
+            and (array_sum($weights) - $value->totalWeights > PHP_FLOAT_EPSILON
+                or ($count === $value->outcomes and abs(array_sum($weights) - $value->totalWeights) > PHP_FLOAT_EPSILON))) {
             $this->context->buildViolation($constraint->sumMessage)->atPath('weights')->addViolation();
         }
     }

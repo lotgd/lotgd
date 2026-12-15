@@ -19,14 +19,30 @@ use Symfony\Component\Validator\Validation;
 #[CoversClass(ValidPossibilitiesValidator::class)]
 class PossibilitiesTest extends TestCase
 {
-    public function testImplicitFinalWeight(): void
-    {
-        $possibilities = new Possibilities(3, [10, 20], 100);
+    #[TestWith([3, [10, 20], [10, 20, 70], 100, false])]
+    #[TestWith([3, [10., 20.], [10., 20., 70.], 100, true])]
+    #[TestWith([3, [0.1, 10.7], [0.1, 10.7, 55.9], 66.7, true])]
+    public function testImplicitFinalWeight(
+        int $outcomes,
+        array $weights,
+        array $allWeights,
+        int|float $totalWeights,
+        bool $testFloats
+    ): void {
+        $possibilities = new Possibilities($outcomes, $weights, $totalWeights);
 
-        $this->assertSame(3, $possibilities->outcomes);
-        $this->assertSame([10, 20], $possibilities->weights);
-        $this->assertSame([10, 20, 70], $possibilities->allWeights);
-        $this->assertSame(100, $possibilities->totalWeights);
+        $this->assertSame($outcomes, $possibilities->outcomes);
+        $this->assertSame($weights, $possibilities->weights);
+
+        if ($testFloats === false) {
+            $this->assertSame($allWeights, $possibilities->allWeights);
+            $this->assertSame($totalWeights, $possibilities->totalWeights);
+        } else {
+            $expectedAllWeightsSum = array_sum($allWeights);
+            $actualAllWeightsSum = array_sum($possibilities->allWeights);
+
+            $this->assertEqualsWithDelta($expectedAllWeightsSum, $actualAllWeightsSum, 1e-6);
+        }
     }
 
     public function testExplicitWeightsDetermineTotal(): void
