@@ -6,6 +6,7 @@ namespace LotGD2\Game\Handler;
 use LotGD2\Attribute\PropertyHandler;
 use LotGD2\Entity\AlertParagraph;
 use LotGD2\Entity\Character\LootPosition;
+use LotGD2\Entity\Contract\PropertyInterface;
 use LotGD2\Entity\Mapped\Character;
 use LotGD2\Entity\Paragraph;
 use LotGD2\Event\CharacterChangeEvent;
@@ -29,6 +30,11 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Range;
 
 /**
+ * Handles standard wealth related actions, such as adding, removing, setting or getting gold and gems.
+ *
+ * Accepts any PropertyInterface.
+ *
+ * Additionally, adds event handlers for gold and gem related events.
  * @phpstan-import-type GameSettingsDataType from GameSettings
  */
 #[PropertyHandler]
@@ -51,52 +57,52 @@ readonly class WealthHandler
     ) {
     }
 
-    public function getGold(Character $character): int
+    public function getGold(PropertyInterface $entity): int
     {
-        return $character->getProperty(self::GoldPropertyName, null) ?? 50;
+        return $entity->getProperty(self::GoldPropertyName, null) ?? 50;
     }
 
-    public function setGold(Character $character, int $gold): static
+    public function setGold(PropertyInterface $entity, int $gold): static
     {
-        $this->logger?->debug("{$character} set new gold amount ($gold). Was {$this->getGold($character)}.");
+        $this->logger?->debug("{$entity} set new gold amount ($gold). Was {$this->getGold($entity)}.");
 
-        $character->setProperty(self::GoldPropertyName, $gold);
+        $entity->setProperty(self::GoldPropertyName, $gold);
         return $this;
     }
 
-    public function addGold(Character $character, int $gold): static
+    public function addGold(PropertyInterface $entity, int $gold): static
     {
-        $newGoldAmount = $this->getGold($character) + $gold;
-        $this->logger?->debug("{$character} add gold ($gold). Was {$this->getGold($character)}, is now {$newGoldAmount}");
+        $newGoldAmount = $this->getGold($entity) + $gold;
+        $this->logger?->debug("{$entity} add gold ($gold). Was {$this->getGold($entity)}, is now {$newGoldAmount}");
 
-        $character->setProperty(self::GoldPropertyName, $newGoldAmount);
+        $entity->setProperty(self::GoldPropertyName, $newGoldAmount);
         return $this;
     }
 
-    public function removeGold(Character $character, int $gold): static
+    public function removeGold(PropertyInterface $entity, int $gold): static
     {
-        return $this->addGold($character, -$gold);
+        return $this->addGold($entity, -$gold);
     }
 
-    public function getGems(Character $character): int
+    public function getGems(PropertyInterface $entity): int
     {
-        return $character->getProperty(self::GemPropertyName, 0);
+        return $entity->getProperty(self::GemPropertyName, 0);
     }
 
-    public function setGems(Character $character, int $gems): static
+    public function setGems(PropertyInterface $entity, int $gems): static
     {
-        $this->logger?->debug("{$character} set new gem amount to $gems. Was {$this->getGems($character)}.");
+        $this->logger?->debug("{$entity} set new gem amount to $gems. Was {$this->getGems($entity)}.");
 
-        $character->setProperty(self::GemPropertyName, $gems);
+        $entity->setProperty(self::GemPropertyName, $gems);
         return $this;
     }
 
-    public function addGems(Character $character, int $gems = 1): static
+    public function addGems(PropertyInterface $entity, int $gems = 1): static
     {
-        $newGemAmount = (int)($character->getProperty(self::GemPropertyName, 0) + $gems);
-        $this->logger?->debug("{$character} add gems ($gems). Was {$this->getGems($character)}, is now {$newGemAmount}");
+        $newGemAmount = (int)($entity->getProperty(self::GemPropertyName, 0) + $gems);
+        $this->logger?->debug("{$entity} add gems ($gems). Was {$this->getGems($entity)}, is now {$newGemAmount}");
 
-        $character->setProperty(self::GemPropertyName, $newGemAmount);
+        $entity->setProperty(self::GemPropertyName, $newGemAmount);
         return $this;
     }
 
