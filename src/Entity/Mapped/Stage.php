@@ -119,6 +119,11 @@ class Stage implements PropertyInterface
 
     }
 
+    public function __toString(): string
+    {
+        return "<Stage#{$this->id}, title={$this->title}, ownedBy={$this->owner->id}>";
+    }
+
     /**
      * This preUpdate hook is necessary to make copies of all objects. Only then doctrine
      * realizes that these are new - and should be changed accordingly.

@@ -147,6 +147,11 @@ class Scene implements PropertyInterface
         $this->targetingConnections = new ArrayCollection(iterator_to_array($targetingConnections));
     }
 
+    public function __toString(): string
+    {
+        return "<Special:{$this->id} title={$this->title}>";
+    }
+
     public function connectTo(
         Scene $scene,
         SceneConnectionType $connectionType = SceneConnectionType::BothWays,

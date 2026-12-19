@@ -3,10 +3,12 @@ declare(strict_types=1);
 
 namespace LotGD2\Entity\Contract;
 
+use Stringable;
+
 /**
  * @template T of array<string, mixed> = array<string, mixed>
  */
-interface PropertyInterface
+interface PropertyInterface extends Stringable
 {
     /** @var null|T  */
     public ?array $properties {

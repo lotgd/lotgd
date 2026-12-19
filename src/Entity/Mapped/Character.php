@@ -8,13 +8,14 @@ use Doctrine\ORM\Mapping as ORM;
 use Dunglas\DoctrineJsonOdm\Type\JsonDocumentType;
 use LotGD2\Entity\Common\AutoincrementIdTrait;
 use LotGD2\Entity\Common\PropertyTrait;
+use LotGD2\Entity\Contract\PropertyInterface;
 use LotGD2\Repository\CharacterRepository;
 use Stringable;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: CharacterRepository::class)]
 #[ORM\Table(name: '`character`')]
-class Character implements Stringable
+class Character implements PropertyInterface
 {
     use PropertyTrait;
     use AutoincrementIdTrait;
