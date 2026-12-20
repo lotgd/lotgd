@@ -12,10 +12,8 @@ use LotGD2\Form\TypeProvidesDefaultDataInterface;
 use LotGD2\Game\Scene\SceneTemplate\Special\StumbleSpecialTemplate;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Valid;
 
 /**
@@ -52,22 +50,18 @@ class StumbleSpecialTemplateType extends AbstractType implements TypeProvidesDef
                     "constraints" => [
                         new Valid(),
                     ],
-                    "data" => $defaultData["damageChance"],
                 ])
                 ->add("minDamage", CharacterExpressionType::class, [
                     "help" => "Minimum amount of damage. Can be an expression.",
                     "required" => false,
-                    "data" => $defaultData["minDamage"],
                 ])
                 ->add("maxDamage", CharacterExpressionType::class, [
                     "help" => "Maximum amount of damage. Can be an expression.",
                     "required" => false,
-                    "data" => $defaultData["maxDamage"],
                 ])
                 ->add("playerCanDie", CheckboxType::class, [
                     "help" => "If this is turned off, characters can get out of the event with 1 healthpoint left.",
                     "required" => false,
-                    "data" => $defaultData["playerCanDie"],
                 ])
             )
         ;
