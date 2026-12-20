@@ -13,7 +13,6 @@ use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\MockObject\Runtime\PropertyHook;
 use PHPUnit\Framework\TestCase;
 use Random\Engine;
-use Random\Randomizer;
 use ValueError;
 
 #[CoversClass(DiceBag::class)]
@@ -181,30 +180,30 @@ class DiceBagTest extends TestCase
         $this->assertSame($expectedResult, $picks);
     }
 
-    #[TestWith([3, [10, 20], 100, 100, [False, False, True]])]
-    #[TestWith([3, [10, 20], 100, 31, [False, False, True]])]
-    #[TestWith([3, [10, 20], 100, 30, [False, True, False]])]
-    #[TestWith([3, [10, 20], 100, 11, [False, True, False]])]
-    #[TestWith([3, [10, 20], 100, 10, [True, False, False]])]
-    #[TestWith([3, [10, 20], 100, 1, [True, False, False]])]
-    #[TestWith([3, [100, 0], 100, 100, [True, False, False]])]
-    #[TestWith([3, [100, 0], 1, 100, [True, False, False]])]
+    #[TestWith([3, [10, 20], 100, 0, [False, False, True]])]
+    #[TestWith([3, [10, 20], 100, 6000000000000000000, [False, False, True]])]
+    #[TestWith([3, [10, 20], 100, 9223372036854775807, [False, True, False]])]
+    #[TestWith([3, [10, 20], 100, 8000000000000000000, [False, True, False]])]
+    #[TestWith([3, [10, 20], 100, 8500000000000000000, [True, False, False]])]
+    #[TestWith([3, [10, 20], 100, 9000000000000000000, [True, False, False]])]
+    #[TestWith([3, [100, 0], 100, 0, [True, False, False]])]
+    #[TestWith([3, [100, 0], 1, 0, [True, False, False]])]
+    #[TestWith([3, [0.1, 0.2], 1, 800000000000000000, [False, True, False]])]
+    #[TestWith([3, [10, 0], 100, 0, [False, False, True]])]
     public function testChanceDistributionMethod(
         int   $outcomes,
         array $weights,
-        int   $totalWeights,
-        int   $pickedNumber,
+        int|float $totalWeights,
+        int   $engineOutput,
         array $expectedResult,
     ): void
     {
         $engine = $this->createMock(Engine::class);
-        $engine
-            ->expects($this->once())
+        $engine->expects($this->once())
             ->method('generate')
-            ->willReturn(pack('P', $pickedNumber - 1))
-        ;
+            ->willReturn(pack('P', $engineOutput));
 
-        $diceBag = new DiceBag($pickedNumber, $engine);
+        $diceBag = new DiceBag(engine: $engine);
 
         $distribution = new Possibilities($outcomes, $weights, $totalWeights);
 

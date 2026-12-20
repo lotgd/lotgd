@@ -147,7 +147,7 @@ readonly class DiceBag implements DiceBagInterface
      */
     public function evaluatePossibilities(Possibilities $distribution): array
     {
-        $minNumber = 1;
+        $minNumber = 0;
         $maxNumber = $distribution->totalWeights;
 
         $throw = $this->randomizer->getFloat($minNumber, $maxNumber);
