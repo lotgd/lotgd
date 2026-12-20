@@ -5,13 +5,17 @@ namespace LotGD2\Game\Handler;
 
 use LotGD2\Attribute\PropertyHandler;
 use LotGD2\Entity\AlertParagraph;
+use LotGD2\Entity\Contract\PropertyInterface;
 use LotGD2\Entity\Mapped\Character;
 use LotGD2\Entity\Paragraph;
 use LotGD2\Event\CharacterChangeEvent;
 use LotGD2\Event\FormExtensionEvent;
+use LotGD2\Event\OptionExtensionEvent;
+use LotGD2\Event\RewardEvent;
 use LotGD2\Event\StageChangeEvent;
 use LotGD2\Game\GameStateService;
 use LotGD2\Game\GameTime\NewDay;
+use LotGD2\Game\RewardService;
 use LotGD2\Game\Scene\SceneTemplate\DragonTemplate;
 use LotGD2\Game\Scene\SceneTemplate\TrainingTemplate;
 use LotGD2\Twig\Component\Admin\GameSettings;
@@ -35,6 +39,9 @@ readonly class HealthHandler
     const string Turns = "turns";
 
     const string DefaultTurnsGameSetting = "lotgd2_gameSetting_defaultTurns";
+    const string TurnRewardId = "lotgd2_reward_turn";
+    const string HealthRewardId = "lotgd2_reward_health";
+    const string MaxHealthRewardId = "lotgd2_reward_health";
 
     public function __construct(
         private GameStateService $gameStateService,
@@ -42,15 +49,19 @@ readonly class HealthHandler
     ) {
     }
 
-    public function getHealth(Character $character): int
+    public function getHealth(PropertyInterface $entity): int
     {
-        return $character->getProperty(static::HealthPropertyName, $character->level * 10);
+        if ($entity instanceof Character) {
+            return $entity->getProperty(static::HealthPropertyName, $entity->level * 10);
+        } else {
+            return $entity->getProperty(static::HealthPropertyName, 10);
+        }
     }
 
-    public function setHealth(Character $character, int $health): static
+    public function setHealth(PropertyInterface $entity, int $health): static
     {
-        $this->logger?->debug("{$character->id}: health set to {$health} (was {$this->getHealth($character)}) before).");
-        $character->setProperty(static::HealthPropertyName, $health);
+        $this->logger?->debug("{$entity}: health set to {$health} (was {$this->getHealth($entity)}) before).");
+        $entity->setProperty(static::HealthPropertyName, $health);
         return $this;
     }
 
@@ -62,20 +73,20 @@ readonly class HealthHandler
      * @param int|null $health The amount to heal the character. If null is given, character is healed completely.
      * @return $this
      */
-    public function heal(Character $character, ?int $health = null): static
+    public function heal(PropertyInterface $entity, ?int $health = null): static
     {
         if ($health === null) {
-            $health = $this->getMaxHealth($character);
+            $health = $this->getMaxHealth($entity);
         }
 
-        $this->logger?->debug("{$character->id}: healed by {$health}.");
+        $this->logger?->debug("{$entity}: healed by {$health}.");
 
-        $character->setProperty(
+        $entity->setProperty(
             static::HealthPropertyName,
             min(
-                $this->getMaxHealth($character),
+                $this->getMaxHealth($entity),
                 max(
-                    $this->getHealth($character) + $health,
+                    $this->getHealth($entity) + $health,
                     0
                 )
             )
@@ -84,90 +95,94 @@ readonly class HealthHandler
         return $this;
     }
 
-    public function getMaxHealth(Character $character): int
+    public function getMaxHealth(PropertyInterface $entity): int
     {
-        return $character->getProperty(static::MaxHealthPropertyName, $character->level * 10);
+        if ($entity instanceof Character) {
+            return $entity->getProperty(static::MaxHealthPropertyName, $entity->level * 10);
+        } else {
+            return $entity->getProperty(static::MaxHealthPropertyName, 10);
+        }
     }
 
-    public function setMaxHealth(Character $character, int $maxHealth): static
+    public function setMaxHealth(PropertyInterface $entity, int $maxHealth): static
     {
-        $this->logger?->debug("{$character}: Max health set to {$maxHealth} (was {$this->getMaxHealth($character)}) before).");
-        $character->setProperty(static::MaxHealthPropertyName, $maxHealth);
+        $this->logger?->debug("{$entity}: Max health set to {$maxHealth} (was {$this->getMaxHealth($entity)}) before).");
+        $entity->setProperty(static::MaxHealthPropertyName, $maxHealth);
         return $this;
     }
 
-    public function addMaxHealth(Character $character, int $maxHealth): static
+    public function addMaxHealth(PropertyInterface $entity, int $maxHealth): static
     {
-        $this->setMaxHealth($character, $this->getMaxHealth($character) + $maxHealth);
+        $this->setMaxHealth($entity, $this->getMaxHealth($entity) + $maxHealth);
         return $this;
     }
 
-    public function isAlive(Character $character): bool
+    public function isAlive(PropertyInterface $entity): bool
     {
-        return $this->getHealth($character) > 0;
+        return $this->getHealth($entity) > 0;
     }
 
-    public function getResurrections(Character $character): int
+    public function getResurrections(PropertyInterface $entity): int
     {
-        return $character->getProperty(static::Resurrections, 10);
+        return $entity->getProperty(static::Resurrections, 10);
     }
 
-    public function addResurrection(Character $character): self
+    public function addResurrection(PropertyInterface $entity): self
     {
-        $character->setProperty(self::Resurrections, $this->getResurrections($character) + 1);
+        $entity->setProperty(self::Resurrections, $this->getResurrections($entity) + 1);
 
-        $this->logger?->debug("{$character->id}: resurrections incremented to {$this->getTurns($character)}.");
+        $this->logger?->debug("{$entity}: resurrections incremented to {$this->getTurns($entity)}.");
         return $this;
     }
 
-    public function getAge(Character $character): int
+    public function getAge(PropertyInterface $entity): int
     {
-        return $character->getProperty(static::Age, 0);
+        return $entity->getProperty(static::Age, 0);
     }
 
-    public function addAge(Character $character): self
+    public function addAge(PropertyInterface $entity): self
     {
-        $character->setProperty(self::Age, $this->getAge($character) + 1);
+        $entity->setProperty(self::Age, $this->getAge($entity) + 1);
 
-        $this->logger?->debug("{$character->id}: age incremented to {$this->getTurns($character)}.");
+        $this->logger?->debug("{$entity}: age incremented to {$this->getTurns($entity)}.");
         return $this;
     }
 
-    public function getTurns(Character $character): int
+    public function getTurns(PropertyInterface $entity): int
     {
         return (int)(
-                $character->getProperty(static::Turns)
+                $entity->getProperty(static::Turns)
                 ?? $this->gameStateService->getSetting(self::DefaultTurnsGameSetting)
                 ?? 30
         );
     }
 
-    public function setTurns(Character $character, ?int $turns = null): self
+    public function setTurns(PropertyInterface $entity, ?int $turns = null): self
     {
-        $turns = $turns ?? $this->getMaxTurns($character);
+        $turns = $turns ?? $this->getMaxTurns($entity);
 
         // Prevent turns from getting less than 0
         $turns = max(0, $turns);
 
-        $this->logger?->debug("{$character->id}: turns set to {$turns} (was {$this->getTurns($character)}) before).");
+        $this->logger?->debug("{$entity}: turns set to {$turns} (was {$this->getTurns($entity)}) before).");
 
-        $character->setProperty(static::Turns, $turns);
+        $entity->setProperty(static::Turns, $turns);
         return $this;
     }
 
-    public function addTurns(Character $character, int $turns): self
+    public function addTurns(PropertyInterface $entity, int $turns): self
     {
-        $character->setProperty(self::Turns, $this->getTurns($character) + $turns);
+        $entity->setProperty(self::Turns, $this->getTurns($entity) + $turns);
         return $this;
     }
 
-    public function decrementTurns(Character $character): self
+    public function decrementTurns(PropertyInterface $entity): self
     {
-        $character->setProperty(static::Turns, $this->getTurns($character) - 1);
+        $entity->setProperty(static::Turns, $this->getTurns($entity) - 1);
         return $this;
     }
 
-    public function getMaxTurns(Character $character): int
+    public function getMaxTurns(PropertyInterface $entity): int
     {
         return (int)($this->gameStateService->getSetting(self::DefaultTurnsGameSetting)
             ?? 30);
@@ -186,7 +201,7 @@ readonly class HealthHandler
         ));
 
         // Reset turns
-        $this->setTurns(character: $event->character);
+        $this->setTurns(entity: $event->character);
 
         $event->stage->addParagraph(new AlertParagraph(
             id: "lotgd.paragraph.Health.newDay.turns",
@@ -207,7 +222,7 @@ readonly class HealthHandler
         }
 
         // Restore health completely
-        $this->heal(character: $event->character);
+        $this->heal(entity: $event->character);
 
         $event->stage->addParagraph(new AlertParagraph(
             id: "lotgd.paragraph.Health.newDay.heal",
@@ -279,5 +294,63 @@ readonly class HealthHandler
                 "data" => 30,
             ]
         );
+    }
+
+    /**
+     * @param OptionExtensionEvent $event
+     * @return void
+     */
+    #[AsEventListener(event: RewardService::FormExtensionEvent)]
+    public function onRewardTypeOptionExtension(OptionExtensionEvent $event): void
+    {
+        $event->add(self::TurnRewardId, "Turns");
+        $event->add(self::HealthRewardId, "Health");
+        $event->add(self::MaxHealthRewardId, "Max health");
+    }
+
+    /**
+     * @param RewardEvent $event
+     * @return void
+     */
+    #[AsEventListener(event: RewardService::ClaimEvent)]
+    public function onRewardClaim(RewardEvent $event): void
+    {
+        if ($event->reward->name === self::TurnRewardId) {
+            $this->addTurns($event->entity, $event->reward->amount);
+            $event->setAlert(new AlertParagraph(
+                id: self::TurnRewardId,
+                text: "You {% if amount > 0 %} gained {% else %} lost {% endif %} "
+                ."<l:highlight>{{ amount }} {% if amount|abs > 1 %}turns{% else %}turn{% endif %}</l:highlight>.",
+                context: [
+                    "amount" => $event->reward->amount,
+                ],
+                color: $event->reward->amount > 0 ?"light-cyan" : "light-red",
+            ));
+            $event->stopPropagation();
+        } elseif ($event->reward->name === self::HealthRewardId) {
+            $this->heal($event->entity, $event->reward->amount);
+            $event->setAlert(new AlertParagraph(
+                id: self::HealthRewardId,
+                text: "You {% if amount > 0 %} gained {% else %} lost {% endif %} "
+                    ."<l:highlight>{{ amount }} {% if amount|abs > 1 %}health points{% else %}health point{% endif %}</l:highlight>.",
+                context: [
+                    "amount" => $event->reward->amount,
+                ],
+                color: $event->reward->amount > 0 ?"light-cyan" : "light-red",
+            ));
+            $event->stopPropagation();
+        } elseif ($event->reward->name === self::MaxHealthRewardId) {
+            $this->addMaxHealth($event->entity, $event->reward->amount);
+            $event->setAlert(new AlertParagraph(
+                id: self::MaxHealthRewardId,
+                text: "You {% if amount > 0 %} gained {% else %} lost {% endif %} "
+                ."<l:highlight>{{ amount }} permanent {% if amount|abs > 1 %}health points{% else %}health point{% endif %}</l:highlight>.",
+                context: [
+                    "amount" => $event->reward->amount,
+                ],
+                color: $event->reward->amount > 0 ?"light-cyan" : "light-red",
+            ));
+            $event->stopPropagation();
+        }
     }
 }

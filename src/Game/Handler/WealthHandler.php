@@ -13,10 +13,13 @@ use LotGD2\Event\CharacterChangeEvent;
 use LotGD2\Event\FormExtensionEvent;
 use LotGD2\Event\LootBagEvent;
 use LotGD2\Event\NewEntityEvent;
+use LotGD2\Event\OptionExtensionEvent;
+use LotGD2\Event\RewardEvent;
 use LotGD2\Form\GroupedFormType;
 use LotGD2\Game\Character\CharacterService;
 use LotGD2\Game\Error\GameError;
 use LotGD2\Game\GameStateService;
+use LotGD2\Game\RewardService;
 use LotGD2\Game\Scene\SceneTemplate\DragonTemplate;
 use LotGD2\Game\Scene\SceneTemplate\FightTemplate;
 use LotGD2\Twig\Component\Admin\GameSettings;
@@ -50,6 +53,9 @@ readonly class WealthHandler
     const string DefaultGoldGameSetting = "lotgd2_gameSetting_defaultGold";
     const string MaxStartGoldGameSetting = "lotgd2_gameSetting_maxGold";
     const string StartGoldScalesWithDragonKillGameSetting = "lotgd2_gameSetting_defaultGoldDkScaling";
+
+    const string GemReward = "lotgd2_reward_Gem";
+    const string GoldReward = "lotgd2_reward_Gold";
 
     public function __construct(
         private GameStateService $gameStateService,
@@ -248,5 +254,46 @@ readonly class WealthHandler
 
         $this->logger->debug("Set default gold after character was created.");
         $this->setGold($character, $startGold);
+    }
+
+    #[AsEventListener(event: RewardService::FormExtensionEvent)]
+    public function onRewardTypeOptionExtension(OptionExtensionEvent $event): void
+    {
+        $event->add(self::GoldReward, "Gold");
+        $event->add(self::GemReward, "Gems");
+    }
+
+    /**
+     * @param RewardEvent $event
+     * @return void
+     */
+    #[AsEventListener(event: RewardService::ClaimEvent)]
+    public function onRewardClaim(RewardEvent $event): void
+    {
+        if ($event->reward->name === self::GoldReward) {
+            $this->addGold($event->entity, $event->reward->amount);
+            $event->setAlert(new AlertParagraph(
+                id: self::GoldReward,
+                text: "You {% if amount > 0 %} got {% else %} lost {% endif %} "
+                ."<l:highlight>{{ amount }} gold</l:highlight>.",
+                context: [
+                    "amount" => $event->reward->amount,
+                ],
+                color: $event->reward->amount > 0 ?"light-cyan" : "light-red",
+            ));
+            $event->stopPropagation();
+        } elseif ($event->reward->name === self::GemReward) {
+            $this->addGems($event->entity, $event->reward->amount);
+            $event->setAlert(new AlertParagraph(
+                id: self::GemReward,
+                text: "You {% if amount > 0 %} got {% else %} lost {% endif %} "
+                ."<l:highlight>{{ amount }}  {% if amount|abs > 1 %}gems{% else %}gem{% endif %}</l:highlight>.",
+                context: [
+                    "amount" => $event->reward->amount,
+                ],
+                color: $event->reward->amount > 0 ?"light-cyan" : "light-red",
+            ));
+            $event->stopPropagation();
+        }
     }
 }
