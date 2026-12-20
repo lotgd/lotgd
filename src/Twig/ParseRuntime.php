@@ -102,7 +102,7 @@ class ParseRuntime implements RuntimeExtensionInterface
         array $context,
     ): string {
         // Remove any html tags
-        $text = strip_tags($text, allowed_tags: ["p", "l:voice", "l:highlight", "l:act", "l:quote"]);
+        $text = strip_tags($text, allowed_tags: ["p", "br", "l:voice", "l:highlight", "l:act", "l:quote"]);
 
         try {
             $document = HTMLDocument::createFromString("<l:root>" . $text . "</l:root>", options: LIBXML_HTML_NOIMPLIED);
