@@ -155,7 +155,7 @@ readonly class DiceBag implements DiceBagInterface
         $shiftedCumSum = array_slice([0, ...$numeratorCumSum], 0, -1);
 
         $result =  array_map(
-            fn($upper, $lower) => $throw <= $upper && $throw > $lower,
+            fn($upper, $lower) => $throw < $upper && $throw >= $lower,
             $numeratorCumSum, $shiftedCumSum
         );
 

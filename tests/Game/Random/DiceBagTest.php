@@ -10,13 +10,14 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversFunction;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestWith;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\MockObject\Runtime\PropertyHook;
 use PHPUnit\Framework\TestCase;
 use Random\Engine;
 use ValueError;
 
 #[CoversClass(DiceBag::class)]
-#[CoversClass(Possibilities::class)]
+#[UsesClass(Possibilities::class)]
 #[CoversFunction('LotGD2\cumSum')]
 class DiceBagTest extends TestCase
 {
@@ -181,27 +182,39 @@ class DiceBagTest extends TestCase
     }
 
     #[TestWith([3, [10, 20], 100, 0, [False, False, True]])]
-    #[TestWith([3, [10, 20], 100, 6000000000000000000, [False, False, True]])]
-    #[TestWith([3, [10, 20], 100, 9223372036854775807, [False, True, False]])]
-    #[TestWith([3, [10, 20], 100, 8000000000000000000, [False, True, False]])]
-    #[TestWith([3, [10, 20], 100, 8500000000000000000, [True, False, False]])]
-    #[TestWith([3, [10, 20], 100, 9000000000000000000, [True, False, False]])]
+    #[TestWith([3, [10, 20], 100, 31., [False, False, True]])]
+    #[TestWith([3, [10, 20], 100, 29.999, [False, True, False]])]
+    #[TestWith([3, [10, 20], 100, 20.01, [False, True, False]])]
+    #[TestWith([3, [10, 20], 100, 0.0, [True, False, False]])]
+    #[TestWith([3, [10, 20], 100, 0.01, [True, False, False]])]
+    #[TestWith([3, [10, 20], 100, 1., [True, False, False]])]
     #[TestWith([3, [100, 0], 100, 0, [True, False, False]])]
     #[TestWith([3, [100, 0], 1, 0, [True, False, False]])]
-    #[TestWith([3, [0.1, 0.2], 1, 800000000000000000, [False, True, False]])]
+    #[TestWith([3, [0.1, 0.2], 1, 0.05, [True, False, False]])]
+    #[TestWith([3, [0.1, 0.2], 1, 0.15, [False, True, False]])]
+    #[TestWith([3, [0.1, 0.2], 1, 0.31, [False, False, True]])]
+    #[TestWith([3, [0.1, 12.5], 100, 13.7, [False, False, True]])]
     #[TestWith([3, [10, 0], 100, 0, [False, False, True]])]
     public function testChanceDistributionMethod(
         int   $outcomes,
         array $weights,
         int|float $totalWeights,
-        int   $engineOutput,
+        int|float $engineOutput,
         array $expectedResult,
     ): void
     {
         $engine = $this->createMock(Engine::class);
         $engine->expects($this->once())
             ->method('generate')
-            ->willReturn(pack('P', $engineOutput));
+            ->willReturn(
+                is_int($engineOutput)
+                    ? pack('P', $engineOutput)
+                    : pack('P',
+                        $totalWeights === 1
+                            ? (int)((1.0 - $engineOutput) * 2 ** 53) - 1
+                            : (int)((100.0 - $engineOutput) / (2 ** -46)) - 1
+                    )
+            );
 
         $diceBag = new DiceBag(engine: $engine);
 
@@ -214,6 +227,4 @@ class DiceBagTest extends TestCase
         $this->assertContains(True, $result);
         $this->assertEquals($expectedResult, $result);
     }
-
-
 }
