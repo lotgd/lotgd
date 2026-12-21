@@ -144,7 +144,7 @@ class SpecialSceneFixtures extends Fixture
                 templateClass: CrazyAudreySpecialTemplate::class,
                 templateConfig: [
                     "winChance" => new Possibilities(4, [0.17, 1.04, 12.50], totalWeights: 100),
-                    "colors" => "six,seven,eight,nine,ten,jack,queen,king",
+                    "colors" => "nine,ten,jack,queen,king",
                     "costs" => 100,
                     "jackpot" => true,
                     "jackpotFactor" => 0.5,
